@@ -176,14 +176,7 @@
                             <input type="text" id="studentId" placeholder="e.g. STU1717000000000" required style="text-transform:uppercase;">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="studentDob">Date of Birth</label>
-                        <div class="input-icon">
-                            <i class="fas fa-calendar"></i>
-                            <input type="date" id="studentDob" required>
-                        </div>
-                    </div>
-                    <button type="submit" class="login-btn"><i class="fas fa-search"></i> &nbsp;Check Enrollment Status</button>
+                    <button type="submit" class="login-btn"><i class="fas fa-search"></i> &nbsp;Check My Status</button>
                 </form>
 
                 <div class="help-box">
@@ -247,7 +240,6 @@
         document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const inputId = document.getElementById('studentId').value.trim().toUpperCase();
-            const inputDob = document.getElementById('studentDob').value;
             const errorMsg = document.getElementById('errorMsg');
             errorMsg.style.display = 'none';
 
@@ -261,13 +253,6 @@
             }
 
             const student = JSON.parse(raw);
-
-            // Verify DOB
-            if (student.dob !== inputDob) {
-                errorMsg.textContent = '❌ Date of Birth does not match. Please try again.';
-                errorMsg.style.display = 'block';
-                return;
-            }
 
             // Populate enrollment card
             const status = student.status || 'Pending';
