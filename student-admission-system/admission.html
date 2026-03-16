@@ -4,10 +4,211 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Apply to our institution using this admission form.">
-    <title>Admission Form - hpt arts and ryk science collge</title>
+    <title>Admission Form - HPT Arts &amp; RYK Science College</title>
     <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:400,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+        .page-banner h1 { color: white; margin: 0 0 0.5rem; }
+        .page-banner p { color: rgba(255,255,255,0.8); margin: 0; max-width: 600px; display: inline-block; }
+
+        .form-wrapper {
+            max-width: 900px;
+            margin: 2.5rem auto;
+            padding: 0 1rem 3rem;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-card-header {
+            background: var(--navy);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .form-card-header i { color: var(--gold); font-size: 1.1rem; }
+        .form-card-header h3 { margin: 0; font-size: 1rem; color: white; font-family: 'Libre Baskerville', serif; }
+        .form-card-header span { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-left: auto; }
+
+        .form-card-body { padding: 1.5rem; }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-grid-4 {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 0.75rem;
+            align-items: end;
+        }
+        .span-2 { grid-column: span 2; }
+        .span-full { grid-column: 1 / -1; }
+
+        .fgroup { display: flex; flex-direction: column; gap: 0.3rem; }
+        .fgroup label { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+        .fgroup input, .fgroup select, .fgroup textarea {
+            padding: 0.65rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 200ms ease, box-shadow 200ms ease;
+        }
+        .fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+        }
+        .fgroup .req { color: var(--error); }
+
+        /* Marks table */
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .marks-table th {
+            background: var(--surface-alt);
+            color: var(--navy);
+            padding: 0.65rem 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .marks-table td {
+            padding: 0.5rem 0.6rem;
+            border-bottom: 1px solid var(--border);
+            background: white;
+            vertical-align: middle;
+        }
+        .marks-table tr:last-child td { border-bottom: none; }
+        .marks-table input[type="number"], .marks-table input[type="text"] {
+            width: 100%;
+            padding: 0.45rem 0.6rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .marks-table input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(184,134,11,0.1);
+        }
+        .marks-table .total-row td {
+            background: rgba(184,134,11,0.07);
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .marks-table select {
+            width: 100%;
+            padding: 0.45rem 1.8rem 0.45rem 0.6rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.4rem center;
+            background-size: 1em;
+            background-color: white;
+            box-sizing: border-box;
+        }
+
+        /* Step indicator */
+        .step-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin: 2rem 0 1.5rem;
+            flex-wrap: wrap;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+        }
+        .step-dot {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--border);
+            color: var(--text-muted);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem;
+            transition: all 200ms ease;
+        }
+        .step-dot.active { background: var(--navy); color: white; }
+        .step-dot.done { background: var(--gold); color: var(--navy); }
+        .step-line { width: 40px; height: 2px; background: var(--border); margin: 0 4px; }
+
+        .form-actions-bar {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Success screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        .success-icon {
+            width: 80px; height: 80px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: #16a34a;
+            margin-bottom: 1.5rem;
+        }
+        .student-id-box {
+            background: var(--navy);
+            color: white;
+            border-radius: 10px;
+            padding: 1.25rem 2rem;
+            display: inline-block;
+            margin: 1rem 0;
+            font-family: 'Libre Baskerville', serif;
+        }
+        .student-id-box .label { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+        .student-id-box .id-val { font-size: 1.6rem; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
+
+        @media (max-width: 680px) {
+            .form-grid-2, .form-grid-3, .form-grid-4 { grid-template-columns: 1fr; }
+            .span-2, .span-full { grid-column: 1; }
+            .marks-table { font-size: 0.82rem; }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -16,7 +217,7 @@
                 <div class="logo">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L3 7v7c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="currentColor"/></svg>
                 </div>
-                <div class="title">hpt arts and ryk science collge</div>
+                <div class="title">HPT Arts &amp; RYK Science College</div>
             </div>
             <nav>
                 <a href="index.html">Home</a>
@@ -30,233 +231,540 @@
             </nav>
         </div>
     </header>
-    <main>
-        <section class="page-intro">
-            <div class="container">
-                <h1>Student Admission Form</h1>
-                <p>Application form for admission to our institution following the Indian education system standards.</p>
+
+    <div class="page-banner">
+        <div class="container">
+            <h1><i class="fas fa-file-alt" style="color:var(--gold);margin-right:0.5rem;"></i> Student Admission Form</h1>
+            <p>Fill in all sections carefully. Fields marked <span style="color:#fca5a5;">*</span> are mandatory.</p>
+        </div>
+    </div>
+
+    <div class="form-wrapper">
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="successScreen">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h2 style="color:var(--navy);">Application Submitted!</h2>
+            <p style="color:var(--text-muted);margin-bottom:1rem;">Your admission application has been received. Please save your Student ID for future reference.</p>
+            <div class="student-id-box">
+                <div class="label">Your Student ID</div>
+                <div class="id-val" id="displayStudentId">—</div>
             </div>
-        </section>
-        <form id="admissionForm" class="card">
-            <div class="container">
-                <h2>Choose Your Academic Stream</h2>
-                <p>Select your preferred stream to view available courses and start your application.</p>
-                
-                <!-- Stream Selection Grid -->
-                <div class="stream-grid">
-                    <div class="stream-card" data-stream="Arts">
-                        <div class="stream-icon">
-                            <i class="fas fa-book"></i>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin:1rem 0;">Use this ID to track your enrollment status on the <a href="student-login.html" style="color:var(--gold);font-weight:600;">Student Portal</a>.</p>
+            <div style="margin-top:1.5rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+                <a href="student-login.html" class="btn"><i class="fas fa-search"></i> Check Status</a>
+                <button class="btn outline" onclick="resetForm()" style="color:var(--navy);border:2px solid var(--navy);">Submit Another</button>
+            </div>
+        </div>
+
+        <!-- Admission Form -->
+        <form id="admissionForm">
+
+            <!-- ① Personal Information -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-user"></i>
+                    <h3>Personal Information</h3>
+                    <span>Section 1 of 5</span>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-grid-2">
+                        <div class="fgroup">
+                            <label>Full Name <span class="req">*</span></label>
+                            <input type="text" name="name" id="name" placeholder="As per school/college certificate" required>
                         </div>
-                        <h3>Arts</h3>
-                        <p>Humanities, Social Sciences, Languages, and Creative Studies</p>
-                        <button class="show-courses-btn" data-stream="Arts">Show Courses</button>
-                        <div class="courses-list" style="display: none;">
-                            <h4>All Courses:</h4>
-                            <ul>
-                                <li>Bachelor of Arts (B.A.)</li>
-                                <li>Master of Arts (M.A.)</li>
-                                <li>Economics</li>
-                                <li>English</li>
-                                <li>Geography</li>
-                                <li>Hindi</li>
-                                <li>History</li>
-                                <li>Marathi</li>
-                                <li>Psychology</li>
-                                <li>Political Science</li>
-                                <li>Sanskrit</li>
-                                <li>Journalism and Mass Communication</li>
-                                <li>Library and Information Science</li>
-                                <li>Sociology</li>
-                            </ul>
+                        <div class="fgroup">
+                            <label>Date of Birth <span class="req">*</span></label>
+                            <input type="date" name="dob" id="dob" required>
                         </div>
-                        <div class="course-selection" style="display: none;">
-                            <h4>Select Your Course(s):</h4>
-                            <p>You can select multiple courses if interested in more than one.</p>
-                            <div class="course-options">
-                                <!-- Courses will be populated dynamically -->
-                            </div>
-                            <button class="proceed-btn" style="display: none;">Proceed to Application</button>
+                        <div class="fgroup">
+                            <label>Father's Name <span class="req">*</span></label>
+                            <input type="text" name="fatherName" id="fatherName" required>
                         </div>
-                        <small class="click-hint">Click 'Show Courses' to view courses</small>
-                    </div>
-                    <div class="stream-card" data-stream="Science">
-                        <div class="stream-icon">
-                            <i class="fas fa-flask-vial"></i>
+                        <div class="fgroup">
+                            <label>Mother's Name <span class="req">*</span></label>
+                            <input type="text" name="motherName" id="motherName" required>
                         </div>
-                        <h3>Science</h3>
-                        <p>Physics, Chemistry, Biology, Mathematics, and Technology</p>
-                        <button class="show-courses-btn" data-stream="Science">Show Courses</button>
-                        <div class="courses-list" style="display: none;">
-                            <h4>All Courses:</h4>
-                            <ul>
-                                <li>Bachelor of Science (B.Sc.)</li>
-                                <li>Master of Science (M.Sc.)</li>
-                                <li>BCA (Computer Applications)</li>
-                                <li>Computer Science</li>
-                                <li>Biotechnology</li>
-                                <li>Botany</li>
-                                <li>Chemistry</li>
-                                <li>Electronics</li>
-                                <li>Mathematics</li>
-                                <li>Microbiology</li>
-                                <li>Physics</li>
-                                <li>Statistics</li>
-                                <li>Zoology</li>
-                            </ul>
+                        <div class="fgroup">
+                            <label>Gender <span class="req">*</span></label>
+                            <select name="gender" id="gender" required>
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
                         </div>
-                        <div class="course-selection" style="display: none;">
-                            <h4>Select Your Course(s):</h4>
-                            <p>You can select multiple courses if interested in more than one.</p>
-                            <div class="course-options">
-                                <!-- Courses will be populated dynamically -->
-                            </div>
-                            <button class="proceed-btn" style="display: none;">Proceed to Application</button>
+                        <div class="fgroup">
+                            <label>Nationality</label>
+                            <input type="text" name="nationality" id="nationality" value="Indian">
                         </div>
-                        <small class="click-hint">Click 'Show Courses' to view courses</small>
+                        <div class="fgroup">
+                            <label>Mobile Number <span class="req">*</span></label>
+                            <input type="tel" name="phone" id="phone" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="fgroup">
+                            <label>Email Address <span class="req">*</span></label>
+                            <input type="email" name="email" id="email" placeholder="student@email.com" required>
+                        </div>
+                        <div class="fgroup">
+                            <label>Aadhaar Number</label>
+                            <input type="text" name="aadhaar" id="aadhaar" placeholder="12-digit Aadhaar" pattern="[0-9]{12}">
+                        </div>
+                        <div class="fgroup">
+                            <label>Religion</label>
+                            <select name="religion" id="religion">
+                                <option value="">Select</option>
+                                <option>Hindu</option>
+                                <option>Muslim</option>
+                                <option>Christian</option>
+                                <option>Sikh</option>
+                                <option>Buddhist</option>
+                                <option>Jain</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="fgroup span-full">
+                            <label>Residential Address <span class="req">*</span></label>
+                            <textarea name="address" id="address" rows="2" placeholder="House No., Street, Village/Area" required></textarea>
+                        </div>
+                        <div class="fgroup">
+                            <label>City / Town <span class="req">*</span></label>
+                            <input type="text" name="city" id="city" required>
+                        </div>
+                        <div class="fgroup">
+                            <label>District</label>
+                            <input type="text" name="district" id="district">
+                        </div>
+                        <div class="fgroup">
+                            <label>State <span class="req">*</span></label>
+                            <input type="text" name="state" id="state" placeholder="e.g. Karnataka" required>
+                        </div>
+                        <div class="fgroup">
+                            <label>Pin Code</label>
+                            <input type="text" name="pincode" id="pincode" placeholder="6 digits" pattern="[0-9]{6}">
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Course Selection (Hidden by default) -->
-                <div id="courseSelection" class="course-selection-form" style="display: none;">
-                    <h3>Complete Your Application</h3>
-                    
-                    <!-- Personal Information -->
-                    <div class="form-section">
-                        <h4>Personal Information</h4>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="name">Full Name *</label>
-                                <input type="text" id="name" name="name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="dob">Date of Birth *</label>
-                                <input type="date" id="dob" name="dob" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="fatherName">Father's Name</label>
-                                <input type="text" id="fatherName" name="fatherName">
-                            </div>
-                            <div class="form-group">
-                                <label for="motherName">Mother's Name</label>
-                                <input type="text" id="motherName" name="motherName">
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email *</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">Mobile Number *</label>
-                                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
-                            </div>
+            <!-- ② Stream & Course -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Stream &amp; Course Selection</h3>
+                    <span>Section 2 of 5</span>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-grid-2">
+                        <div class="fgroup">
+                            <label>Academic Stream <span class="req">*</span></label>
+                            <select name="stream" id="streamSelect" required>
+                                <option value="">Select Stream</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Science">Science</option>
+                            </select>
                         </div>
-                    </div>
-
-                    <!-- Education Information -->
-                    <div class="form-section">
-                        <h4>Education Information</h4>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="class">Class / Level Applying For *</label>
-                                <select id="class" name="class" required>
-                                    <option value="">Select Class</option>
-                                    <option value="10th">10th</option>
-                                    <option value="12th">12th</option>
-                                    <option value="Undergraduate">Undergraduate</option>
-                                    <option value="Postgraduate">Postgraduate</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="board">Board / University *</label>
-                                <select id="board" name="board" required>
-                                    <option value="">Select Board</option>
-                                    <option value="CBSE">CBSE</option>
-                                    <option value="ICSE">ICSE</option>
-                                    <option value="State Board">State Board</option>
-                                    <option value="IB">International Baccalaureate</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="course">Select Course *</label>
-                                <select id="course" name="course" required>
-                                    <option value="">Select Course</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="percentage10">10th Marks / Percentage (%)</label>
-                                <input type="number" id="percentage10" name="percentage10" min="0" max="100" step="0.01">
-                            </div>
-                            <div class="form-group">
-                                <label for="percentage12">12th Marks / Percentage (%)</label>
-                                <input type="number" id="percentage12" name="percentage12" min="0" max="100" step="0.01">
-                            </div>
-                            <div class="form-group">
-                                <label for="entranceExam">Entrance Exam Score (JEE/NEET/CAT)</label>
-                                <input type="number" id="entranceExam" name="entranceExam" min="0">
-                            </div>
+                        <div class="fgroup">
+                            <label>Course Applying For <span class="req">*</span></label>
+                            <select name="course" id="courseSelect" required>
+                                <option value="">Select Stream First</option>
+                            </select>
                         </div>
-                    </div>
-
-                    <!-- Category & Address -->
-                    <div class="form-section">
-                        <h4>Additional Information</h4>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="category">Category *</label>
-                                <select id="category" name="category" required>
-                                    <option value="">Select Category</option>
-                                    <option value="General">General</option>
-                                    <option value="SC">SC (Scheduled Caste)</option>
-                                    <option value="ST">ST (Scheduled Tribe)</option>
-                                    <option value="OBC">OBC (Other Backward Class)</option>
-                                    <option value="EWS">EWS (Economically Weaker Section)</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="state">State of Domicile *</label>
-                                <input type="text" id="state" name="state" placeholder="e.g., Maharashtra, Karnataka" required>
-                            </div>
-                            <div class="form-group full">
-                                <label for="address">Residential Address *</label>
-                                <textarea id="address" name="address" rows="2" required></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label for="city">City / Town</label>
-                                <input type="text" id="city" name="city">
-                            </div>
-                            <div class="form-group">
-                                <label for="pincode">Pin Code</label>
-                                <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}">
-                            </div>
+                        <div class="fgroup">
+                            <label>Academic Year</label>
+                            <select name="academicYear" id="academicYear">
+                                <option value="2026-27">2026–27</option>
+                                <option value="2027-28">2027–28</option>
+                            </select>
                         </div>
-                    </div>
-
-                    <!-- Remarks -->
-                    <div class="form-section">
-                        <div class="form-group full">
-                            <label for="notes">Additional Information / Remarks</label>
-                            <textarea id="notes" name="notes" rows="3" placeholder="Any relevant information you'd like to share..."></textarea>
+                        <div class="fgroup">
+                            <label>Category <span class="req">*</span></label>
+                            <select name="category" id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="General">General</option>
+                                <option value="SC">SC (Scheduled Caste)</option>
+                                <option value="ST">ST (Scheduled Tribe)</option>
+                                <option value="OBC">OBC (Other Backward Class)</option>
+                                <option value="EWS">EWS (Economically Weaker Section)</option>
+                                <option value="NT">NT (Nomadic Tribe)</option>
+                                <option value="VJ">VJ (Vimukta Jati)</option>
+                            </select>
                         </div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" id="submitBtn" class="btn">Submit Application</button>
-                        <button type="reset" class="btn outline">Clear Form</button>
-                        <button type="button" id="backToStreams" class="btn outline">Back to Streams</button>
                     </div>
                 </div>
-
-                <input type="hidden" id="stream" name="stream" required>
-                <input type="hidden" id="selectedCourses" name="selectedCourses" required>
             </div>
+
+            <!-- ③ 10th Marks -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-school"></i>
+                    <h3>10th Standard (SSC) Academic Record</h3>
+                    <span>Section 3 of 5</span>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-grid-3" style="margin-bottom:1.25rem;">
+                        <div class="fgroup">
+                            <label>School Name <span class="req">*</span></label>
+                            <input type="text" name="school10" id="school10" placeholder="Full name of school" required>
+                        </div>
+                        <div class="fgroup">
+                            <label>Board <span class="req">*</span></label>
+                            <select name="board10" id="board10" required>
+                                <option value="">Select Board</option>
+                                <option>State Board (Maharashtra)</option>
+                                <option>State Board (Karnataka)</option>
+                                <option>CBSE</option>
+                                <option>ICSE</option>
+                                <option>Other State Board</option>
+                            </select>
+                        </div>
+                        <div class="fgroup">
+                            <label>Passing Year <span class="req">*</span></label>
+                            <input type="number" name="year10" id="year10" min="2000" max="2026" placeholder="e.g. 2024" required>
+                        </div>
+                    </div>
+
+                    <p style="font-weight:600;color:var(--navy);font-size:0.9rem;margin:0 0 0.5rem;">Subject-wise Marks</p>
+                    <div style="overflow-x:auto;">
+                    <table class="marks-table">
+                        <thead>
+                            <tr>
+                                <th style="width:30%;">Subject</th>
+                                <th>Max Marks</th>
+                                <th>Marks Obtained</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>First Language (Marathi/Kannada/Hindi)</td>
+                                <td><input type="number" name="s10_lang1_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s10_lang1_obt" placeholder="e.g. 78" min="0" max="200" id="s10m1"></td>
+                                <td><select name="s10_lang1_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td>Second Language (English)</td>
+                                <td><input type="number" name="s10_lang2_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s10_lang2_obt" placeholder="e.g. 85" min="0" max="200" id="s10m2"></td>
+                                <td><select name="s10_lang2_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td>Mathematics</td>
+                                <td><input type="number" name="s10_math_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s10_math_obt" placeholder="e.g. 92" min="0" max="200" id="s10m3"></td>
+                                <td><select name="s10_math_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td>Science &amp; Technology</td>
+                                <td><input type="number" name="s10_sci_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s10_sci_obt" placeholder="e.g. 88" min="0" max="200" id="s10m4"></td>
+                                <td><select name="s10_sci_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td>Social Science</td>
+                                <td><input type="number" name="s10_soc_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s10_soc_obt" placeholder="e.g. 76" min="0" max="200" id="s10m5"></td>
+                                <td><select name="s10_soc_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td>Optional Subject (if any)</td>
+                                <td><input type="number" name="s10_opt_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s10_opt_obt" placeholder="Optional" min="0" max="200" id="s10m6"></td>
+                                <td><select name="s10_opt_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total &amp; Percentage</strong></td>
+                                <td colspan="2">
+                                    Total Marks: <strong id="total10">—</strong> &nbsp;|&nbsp; Percentage: <strong id="pct10">—</strong>
+                                </td>
+                                <td><input type="hidden" name="percentage10" id="percentage10"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ④ 12th Marks -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-university"></i>
+                    <h3>12th Standard (HSC) Academic Record</h3>
+                    <span>Section 4 of 5</span>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-grid-3" style="margin-bottom:1.25rem;">
+                        <div class="fgroup">
+                            <label>College Name <span class="req">*</span></label>
+                            <input type="text" name="college12" id="college12" placeholder="Full name of college/school" required>
+                        </div>
+                        <div class="fgroup">
+                            <label>Board <span class="req">*</span></label>
+                            <select name="board12" id="board12" required>
+                                <option value="">Select Board</option>
+                                <option>State Board (Maharashtra)</option>
+                                <option>State Board (Karnataka)</option>
+                                <option>CBSE</option>
+                                <option>ICSE / ISC</option>
+                                <option>Other State Board</option>
+                            </select>
+                        </div>
+                        <div class="fgroup">
+                            <label>Passing Year <span class="req">*</span></label>
+                            <input type="number" name="year12" id="year12" min="2000" max="2026" placeholder="e.g. 2026" required>
+                        </div>
+                    </div>
+
+                    <p style="font-weight:600;color:var(--navy);font-size:0.9rem;margin:0 0 0.5rem;">Subject-wise Marks</p>
+                    <div style="overflow-x:auto;">
+                    <table class="marks-table">
+                        <thead>
+                            <tr>
+                                <th style="width:30%;">Subject</th>
+                                <th>Max Marks</th>
+                                <th>Marks Obtained</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" name="s12_sub1_name" placeholder="e.g. English" value="English"></td>
+                                <td><input type="number" name="s12_sub1_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s12_sub1_obt" placeholder="Marks" min="0" max="200" id="s12m1"></td>
+                                <td><select name="s12_sub1_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="s12_sub2_name" placeholder="e.g. History" value=""></td>
+                                <td><input type="number" name="s12_sub2_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s12_sub2_obt" placeholder="Marks" min="0" max="200" id="s12m2"></td>
+                                <td><select name="s12_sub2_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="s12_sub3_name" placeholder="e.g. Economics" value=""></td>
+                                <td><input type="number" name="s12_sub3_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s12_sub3_obt" placeholder="Marks" min="0" max="200" id="s12m3"></td>
+                                <td><select name="s12_sub3_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="s12_sub4_name" placeholder="e.g. Political Science" value=""></td>
+                                <td><input type="number" name="s12_sub4_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s12_sub4_obt" placeholder="Marks" min="0" max="200" id="s12m4"></td>
+                                <td><select name="s12_sub4_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="s12_sub5_name" placeholder="e.g. Geography" value=""></td>
+                                <td><input type="number" name="s12_sub5_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s12_sub5_obt" placeholder="Marks" min="0" max="200" id="s12m5"></td>
+                                <td><select name="s12_sub5_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="s12_sub6_name" placeholder="Optional subject" value=""></td>
+                                <td><input type="number" name="s12_sub6_max" value="100" min="0" max="200"></td>
+                                <td><input type="number" name="s12_sub6_obt" placeholder="Marks" min="0" max="200" id="s12m6"></td>
+                                <td><select name="s12_sub6_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total &amp; Percentage</strong></td>
+                                <td colspan="2">
+                                    Total Marks: <strong id="total12">—</strong> &nbsp;|&nbsp; Percentage: <strong id="pct12">—</strong>
+                                </td>
+                                <td><input type="hidden" name="percentage12" id="percentage12"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ⑤ Additional Info -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Additional Information</h3>
+                    <span>Section 5 of 5</span>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-grid-2">
+                        <div class="fgroup">
+                            <label>Do you wish to apply for a Scholarship?</label>
+                            <select name="scholarshipApply" id="scholarshipApply">
+                                <option value="No">No</option>
+                                <option value="Yes - Merit">Yes — Merit Scholarship</option>
+                                <option value="Yes - Need">Yes — Need-Based Scholarship</option>
+                                <option value="Yes - SC/ST/OBC">Yes — SC/ST/OBC Scholarship</option>
+                                <option value="Yes - Girl Child">Yes — Girl Child Scholarship</option>
+                                <option value="Yes - Sports">Yes — Sports Excellence Scholarship</option>
+                            </select>
+                        </div>
+                        <div class="fgroup">
+                            <label>Sports / Extra-curricular Achievements</label>
+                            <input type="text" name="sports" id="sports" placeholder="e.g. State-level cricket, NCC">
+                        </div>
+                        <div class="fgroup">
+                            <label>Name of Guardian (if different from parents)</label>
+                            <input type="text" name="guardian" id="guardian">
+                        </div>
+                        <div class="fgroup">
+                            <label>Guardian's Mobile Number</label>
+                            <input type="tel" name="guardianPhone" id="guardianPhone" pattern="[0-9]{10}">
+                        </div>
+                        <div class="fgroup span-full">
+                            <label>Additional Remarks / Special Requirements</label>
+                            <textarea name="notes" id="notes" rows="3" placeholder="Any relevant information, disabilities, or special needs..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions-bar" style="margin-top:1.5rem;">
+                        <button type="submit" class="btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> &nbsp;Submit Application
+                        </button>
+                        <button type="reset" class="btn outline" style="color:var(--navy);border:2px solid var(--navy);" onclick="resetCalc()">
+                            <i class="fas fa-redo"></i> &nbsp;Clear Form
+                        </button>
+                    </div>
+                </div>
+            </div>
+
         </form>
-    </main>
-    <script src="script.js"></script>
+    </div>
+
     <footer>
-        <p>&copy; 2026 hpt arts and ryk science collge. All rights reserved. | <a href="contact.html">Contact</a>
-                <span style="color:rgba(255,255,255,0.3);">|</span>
-                <a href="student-login.html" style="color:#daa520;"><i class="fas fa-user-graduate"></i> Student</a>
-                <a href="admin-login.html" style="color:#daa520;"><i class="fas fa-user-shield"></i> Admin</a></p>
+        <p>&copy; 2026 HPT Arts &amp; RYK Science College. All rights reserved. | <a href="contact.html">Contact</a></p>
     </footer>
+
+    <script>
+        // ── Course lists ──
+        const courseMap = {
+            Arts: [
+                'B.A. Economics', 'B.A. English', 'B.A. Geography', 'B.A. Hindi',
+                'B.A. History', 'B.A. Marathi', 'B.A. Psychology', 'B.A. Political Science',
+                'B.A. Sanskrit', 'B.A. Journalism & Mass Communication'
+            ],
+            Science: [
+                'B.Sc. Biotechnology', 'B.Sc. Botany', 'B.Sc. Chemistry',
+                'B.Sc. Computer Science', 'B.Sc. Electronics', 'B.Sc. Mathematics',
+                'B.Sc. Microbiology', 'B.Sc. Physics', 'B.Sc. Statistics', 'B.Sc. Zoology'
+            ]
+        };
+
+        document.getElementById('streamSelect').addEventListener('change', function () {
+            const courseSelect = document.getElementById('courseSelect');
+            courseSelect.innerHTML = '<option value="">Select Course</option>';
+            const courses = courseMap[this.value] || [];
+            courses.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c; opt.textContent = c;
+                courseSelect.appendChild(opt);
+            });
+        });
+
+        // ── Auto-calculate 10th total & percentage ──
+        function calcMarks(ids, totalEl, pctEl, hiddenEl, maxIds) {
+            let total = 0, maxTotal = 0, count = 0;
+            ids.forEach((id, i) => {
+                const v = parseFloat(document.getElementById(id).value) || 0;
+                const mEl = document.querySelector(`[name="${maxIds[i]}"]`);
+                const m = mEl ? (parseFloat(mEl.value) || 100) : 100;
+                if (v > 0) { total += v; maxTotal += m; count++; }
+            });
+            if (count > 0) {
+                const pct = ((total / maxTotal) * 100).toFixed(2);
+                document.getElementById(totalEl).textContent = total + ' / ' + maxTotal;
+                document.getElementById(pctEl).textContent = pct + '%';
+                document.getElementById(hiddenEl).value = pct;
+            } else {
+                document.getElementById(totalEl).textContent = '—';
+                document.getElementById(pctEl).textContent = '—';
+                document.getElementById(hiddenEl).value = '';
+            }
+        }
+
+        const marks10Ids = ['s10m1','s10m2','s10m3','s10m4','s10m5','s10m6'];
+        const max10Names = ['s10_lang1_max','s10_lang2_max','s10_math_max','s10_sci_max','s10_soc_max','s10_opt_max'];
+        marks10Ids.forEach(id => {
+            document.getElementById(id).addEventListener('input', () => calcMarks(marks10Ids, 'total10', 'pct10', 'percentage10', max10Names));
+        });
+
+        const marks12Ids = ['s12m1','s12m2','s12m3','s12m4','s12m5','s12m6'];
+        const max12Names = ['s12_sub1_max','s12_sub2_max','s12_sub3_max','s12_sub4_max','s12_sub5_max','s12_sub6_max'];
+        marks12Ids.forEach(id => {
+            document.getElementById(id).addEventListener('input', () => calcMarks(marks12Ids, 'total12', 'pct12', 'percentage12', max12Names));
+        });
+
+        function resetCalc() {
+            ['total10','total12'].forEach(id => document.getElementById(id).textContent = '—');
+            ['pct10','pct12'].forEach(id => document.getElementById(id).textContent = '—');
+        }
+
+        // ── Form submission ──
+        document.getElementById('admissionForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const requiredFields = this.querySelectorAll('[required]');
+            let valid = true;
+            requiredFields.forEach(f => {
+                if (!f.value.trim()) {
+                    f.style.borderColor = 'var(--error)';
+                    valid = false;
+                } else {
+                    f.style.borderColor = '';
+                }
+            });
+
+            if (!valid) {
+                alert('Please fill in all required fields marked with *');
+                this.querySelector('[required]:invalid, [style*="error"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+            // Collect all form data
+            const fd = new FormData(this);
+            const data = {};
+            fd.forEach((v, k) => { data[k] = v; });
+
+            // Extra computed fields
+            data.stream = document.getElementById('streamSelect').value;
+            data.selectedCourses = [document.getElementById('courseSelect').value];
+            data.studentId = 'STU' + Date.now();
+            data.submittedAt = new Date().toISOString();
+            data.status = 'Pending';
+
+            // Save to localStorage
+            localStorage.setItem('studentApplication_' + data.studentId, JSON.stringify(data));
+
+            setTimeout(() => {
+                // Show success screen
+                document.getElementById('admissionForm').style.display = 'none';
+                const ss = document.getElementById('successScreen');
+                ss.style.display = 'block';
+                document.getElementById('displayStudentId').textContent = data.studentId;
+                ss.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 800);
+        });
+
+        function resetForm() {
+            document.getElementById('admissionForm').reset();
+            document.getElementById('admissionForm').style.display = 'block';
+            document.getElementById('successScreen').style.display = 'none';
+            resetCalc();
+            document.getElementById('courseSelect').innerHTML = '<option value="">Select Stream First</option>';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-paper-plane"></i> &nbsp;Submit Application';
+        }
+
+        // Live validation feedback
+        document.getElementById('admissionForm').querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('input', function () {
+                if (this.style.borderColor === 'var(--error)' && this.value.trim()) {
+                    this.style.borderColor = '';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
