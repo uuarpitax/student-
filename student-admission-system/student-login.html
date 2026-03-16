@@ -31,7 +31,7 @@
         }
         .login-logo {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
         }
         .icon-circle {
             width: 72px; height: 72px;
@@ -39,100 +39,119 @@
             border-radius: 50%;
             display: inline-flex;
             align-items: center; justify-content: center;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
             border: 4px solid var(--gold);
         }
         .icon-circle i { font-size: 2rem; color: var(--gold); }
-        .login-logo h2 { margin: 0 0 0.25rem; font-size: 1.4rem; color: var(--navy); }
-        .login-logo p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+        .login-logo h2 { margin: 0 0 0.2rem; font-size: 1.4rem; color: var(--navy); }
+        .login-logo p { color: var(--text-muted); font-size: 0.85rem; margin: 0; }
 
-        .form-group { display: block; margin-bottom: 1.25rem; }
+        /* Tabs */
+        .tab-bar {
+            display: flex;
+            border-radius: 10px;
+            background: var(--surface-alt);
+            padding: 4px;
+            margin-bottom: 1.75rem;
+            gap: 4px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-muted);
+            transition: all 200ms ease;
+        }
+        .tab-btn.active {
+            background: var(--navy);
+            color: white;
+            box-shadow: 0 2px 8px rgba(26,40,73,0.25);
+        }
+
+        /* Form fields */
+        .fgroup { margin-bottom: 1rem; }
+        .fgroup label { display: block; font-weight: 600; font-size: 0.85rem; color: var(--navy); margin-bottom: 0.3rem; }
         .input-icon { position: relative; }
-        .input-icon i { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
-        .input-icon input { padding-left: 2.5rem; }
+        .input-icon i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.88rem; pointer-events: none; }
+        .input-icon input {
+            width: 100%; padding: 0.7rem 0.85rem 0.7rem 2.4rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit; font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: border-color 200ms ease, box-shadow 200ms ease;
+        }
+        .input-icon input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+        }
+        .toggle-pass {
+            position: absolute; right: 0.85rem; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer;
+            color: var(--text-muted); font-size: 0.88rem;
+        }
 
-        .login-btn {
+        .submit-btn {
             width: 100%; padding: 0.85rem;
-            font-size: 1rem;
             background: var(--navy); color: white;
             border: none; border-radius: 8px;
-            font-weight: 600; cursor: pointer;
-            transition: all 200ms ease; margin-top: 0.5rem;
+            font-family: inherit; font-size: 1rem; font-weight: 600;
+            cursor: pointer; margin-top: 0.5rem;
+            transition: all 200ms ease;
         }
-        .login-btn:hover { background: #2d3e5f; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .submit-btn:hover { background: #2d3e5f; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-        .error-msg {
-            background: #fef2f2; border: 1px solid #fecaca; color: #dc2626;
+        .alert {
             border-radius: 8px; padding: 0.75rem 1rem;
             font-size: 0.88rem; margin-bottom: 1rem; display: none;
         }
+        .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; }
+        .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
 
-        /* Enrollment card */
-        .enrollment-card {
-            display: none;
-            margin-top: 1.5rem;
+        .bottom-links {
+            text-align: center; margin-top: 1.25rem; font-size: 0.85rem; color: var(--text-muted);
         }
+        .bottom-links a { color: var(--gold); text-decoration: none; font-weight: 600; }
+        .bottom-links a:hover { text-decoration: underline; }
+
+        /* Enrollment card (after login) */
+        .enrollment-card { display: none; }
         .enroll-header {
-            background: var(--navy);
-            color: white;
+            background: var(--navy); color: white;
             border-radius: 10px 10px 0 0;
             padding: 1.25rem 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+            display: flex; align-items: center; gap: 1rem;
         }
         .enroll-header i { font-size: 1.8rem; color: var(--gold); }
         .enroll-header h3 { margin: 0; color: white; font-size: 1rem; }
         .enroll-header span { font-size: 0.8rem; color: rgba(255,255,255,0.65); display: block; }
         .enroll-body {
-            background: white;
-            border: 1px solid var(--border);
-            border-top: none;
-            border-radius: 0 0 10px 10px;
-            padding: 1.25rem 1.5rem;
+            background: white; border: 1px solid var(--border);
+            border-top: none; border-radius: 0 0 10px 10px; padding: 1.25rem 1.5rem;
         }
         .enroll-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.9rem;
+            display: flex; justify-content: space-between;
+            padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
         }
         .enroll-row:last-child { border-bottom: none; }
         .enroll-row label { font-weight: 600; color: var(--navy); }
         .enroll-row span { color: var(--text-muted); text-align: right; max-width: 60%; }
         .status-badge-lg {
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
+            display: inline-block; padding: 0.3rem 1rem;
+            border-radius: 20px; font-weight: 700; font-size: 0.9rem;
         }
         .status-pending { background: #fef9c3; color: #854d0e; }
         .status-approved { background: #dcfce7; color: #166534; }
         .status-rejected { background: #fee2e2; color: #991b1b; }
-
-        .logout-link {
-            text-align: center; margin-top: 1rem; font-size: 0.88rem;
-        }
-        .logout-link a { color: var(--gold); text-decoration: none; font-weight: 600; }
-
-        .back-link {
-            text-align: center; margin-top: 1.25rem; font-size: 0.88rem;
-        }
-        .back-link a { color: var(--gold); text-decoration: none; font-weight: 600; }
-        .back-link a:hover { text-decoration: underline; }
-
-        .help-box {
-            background: rgba(184,134,11,0.08);
-            border: 1px solid rgba(184,134,11,0.25);
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-top: 1.25rem;
-        }
-        .help-box strong { color: var(--navy); }
+        .logout-link { text-align: center; margin-top: 1rem; font-size: 0.88rem; }
+        .logout-link a { color: var(--gold); font-weight: 600; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -156,42 +175,94 @@
     <div class="login-wrapper">
         <div class="login-box">
 
-            <!-- Login Form -->
-            <div id="loginSection">
-                <div class="login-logo">
-                    <div class="icon-circle"><i class="fas fa-user-graduate"></i></div>
-                    <h2>Student Login</h2>
-                    <p>Check your enrollment status using your Student ID</p>
+            <!-- Logo -->
+            <div class="login-logo">
+                <div class="icon-circle"><i class="fas fa-user-graduate"></i></div>
+                <h2>Student Portal</h2>
+                <p>HPT Arts &amp; RYK Science College</p>
+            </div>
+
+            <!-- Auth section -->
+            <div id="authSection">
+                <!-- Tabs -->
+                <div class="tab-bar">
+                    <button class="tab-btn active" onclick="switchTab('login')"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                    <button class="tab-btn" onclick="switchTab('register')"><i class="fas fa-user-plus"></i> Register</button>
                 </div>
 
-                <div class="error-msg" id="errorMsg">
-                    <i class="fas fa-exclamation-circle"></i> Student ID not found. Please check and try again.
-                </div>
+                <!-- Alert -->
+                <div class="alert alert-error" id="alertError"></div>
+                <div class="alert alert-success" id="alertSuccess"></div>
 
-                <form id="studentLoginForm">
-                    <div class="form-group">
-                        <label for="studentId">Student ID</label>
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="fgroup">
+                        <label>Email Address</label>
                         <div class="input-icon">
-                            <i class="fas fa-id-card"></i>
-                            <input type="text" id="studentId" placeholder="e.g. STU1717000000000" required style="text-transform:uppercase;">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
                         </div>
                     </div>
-                    <button type="submit" class="login-btn"><i class="fas fa-search"></i> &nbsp;Check My Status</button>
+                    <div class="fgroup">
+                        <label>Password</label>
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPass" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-pass" onclick="togglePass('loginPass', this)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-sign-in-alt"></i> &nbsp;Sign In</button>
                 </form>
 
-                <div class="help-box">
-                    <strong>Don't have a Student ID?</strong><br>
-                    Your Student ID is given when you submit the <a href="admission.html" style="color:var(--gold);font-weight:600;">Admission Form</a>. It looks like <strong>STU</strong> followed by numbers.
-                </div>
+                <!-- Register Form -->
+                <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+                    <div class="fgroup">
+                        <label>Full Name</label>
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regName" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    <div class="fgroup">
+                        <label>Email Address</label>
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="regEmail" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    <div class="fgroup">
+                        <label>Student ID</label>
+                        <div class="input-icon">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" id="regStudentId" placeholder="e.g. STU1717000000000" style="text-transform:uppercase;">
+                        </div>
+                    </div>
+                    <div class="fgroup">
+                        <label>Date of Birth</label>
+                        <div class="input-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date" id="regDob" required>
+                        </div>
+                    </div>
+                    <div class="fgroup">
+                        <label>Password</label>
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regPass" placeholder="Create a password" required minlength="6">
+                            <button type="button" class="toggle-pass" onclick="togglePass('regPass', this)"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-user-plus"></i> &nbsp;Create Account</button>
+                </form>
 
-                <div class="back-link">
+                <div class="bottom-links">
                     <a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin Login</a>
-                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    &nbsp;|&nbsp;
                     <a href="index.html"><i class="fas fa-home"></i> Home</a>
                 </div>
             </div>
 
-            <!-- Enrollment Details (shown after login) -->
+            <!-- Enrollment card (shown after login) -->
             <div class="enrollment-card" id="enrollmentCard">
                 <div class="enroll-header">
                     <i class="fas fa-user-graduate"></i>
@@ -202,6 +273,14 @@
                 </div>
                 <div class="enroll-body">
                     <div class="enroll-row">
+                        <label>Email</label>
+                        <span id="enroll-email">—</span>
+                    </div>
+                    <div class="enroll-row">
+                        <label>Date of Birth</label>
+                        <span id="enroll-dob">—</span>
+                    </div>
+                    <div class="enroll-row">
                         <label>Enrollment Status</label>
                         <span id="enroll-status"></span>
                     </div>
@@ -210,26 +289,18 @@
                         <span id="enroll-stream">—</span>
                     </div>
                     <div class="enroll-row">
-                        <label>Course(s)</label>
+                        <label>Course</label>
                         <span id="enroll-course">—</span>
-                    </div>
-                    <div class="enroll-row">
-                        <label>Category</label>
-                        <span id="enroll-category">—</span>
                     </div>
                     <div class="enroll-row">
                         <label>Applied On</label>
                         <span id="enroll-date">—</span>
                     </div>
-                    <div class="enroll-row">
-                        <label>Mobile</label>
-                        <span id="enroll-phone">—</span>
-                    </div>
                 </div>
                 <div class="logout-link">
-                    <a href="#" onclick="resetLogin()"><i class="fas fa-arrow-left"></i> Check Another ID</a>
-                    &nbsp;&nbsp;|&nbsp;&nbsp;
-                    <a href="admission.html">Apply Again</a>
+                    <a href="#" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                    &nbsp;|&nbsp;
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
                 </div>
             </div>
 
@@ -237,48 +308,127 @@
     </div>
 
     <script>
-        document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
+        const ACCOUNTS_KEY = 'studentAccounts';
+
+        function getAccounts() {
+            return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '{}');
+        }
+        function saveAccounts(accounts) {
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+        }
+
+        function switchTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', isLogin ? i === 0 : i === 1);
+            });
+            clearAlerts();
+        }
+
+        function clearAlerts() {
+            document.getElementById('alertError').style.display = 'none';
+            document.getElementById('alertSuccess').style.display = 'none';
+        }
+        function showError(msg) {
+            const el = document.getElementById('alertError');
+            el.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + msg;
+            el.style.display = 'block';
+            document.getElementById('alertSuccess').style.display = 'none';
+        }
+        function showSuccess(msg) {
+            const el = document.getElementById('alertSuccess');
+            el.innerHTML = '<i class="fas fa-check-circle"></i> ' + msg;
+            el.style.display = 'block';
+            document.getElementById('alertError').style.display = 'none';
+        }
+
+        function togglePass(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            btn.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        }
+
+        function handleRegister(e) {
             e.preventDefault();
-            const inputId = document.getElementById('studentId').value.trim().toUpperCase();
-            const errorMsg = document.getElementById('errorMsg');
-            errorMsg.style.display = 'none';
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const studentId = document.getElementById('regStudentId').value.trim().toUpperCase();
+            const dob = document.getElementById('regDob').value;
+            const pass = document.getElementById('regPass').value;
 
-            // Look up student in localStorage
-            const key = 'studentApplication_' + inputId;
-            const raw = localStorage.getItem(key);
-
-            if (!raw) {
-                errorMsg.style.display = 'block';
+            const accounts = getAccounts();
+            if (accounts[email]) {
+                showError('An account with this email already exists. Please sign in.');
                 return;
             }
 
-            const student = JSON.parse(raw);
+            accounts[email] = { name, email, studentId, dob, pass };
+            saveAccounts(accounts);
+            showSuccess('Account created! You can now sign in.');
+            document.getElementById('registerForm').reset();
+            setTimeout(() => switchTab('login'), 1200);
+        }
 
-            // Populate enrollment card
-            const status = student.status || 'Pending';
-            const statusClass = { Pending: 'status-pending', Approved: 'status-approved', Rejected: 'status-rejected' }[status] || 'status-pending';
-            const courses = Array.isArray(student.selectedCourses) ? student.selectedCourses.join(', ') : (student.course || '—');
-            const date = student.submittedAt ? new Date(student.submittedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' }) : '—';
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPass').value;
 
-            document.getElementById('enroll-name').textContent = student.name || 'Student';
-            document.getElementById('enroll-id').textContent = 'ID: ' + student.studentId;
-            document.getElementById('enroll-status').innerHTML = `<span class="status-badge-lg ${statusClass}">${status}</span>`;
-            document.getElementById('enroll-stream').textContent = student.stream || '—';
-            document.getElementById('enroll-course').textContent = courses;
-            document.getElementById('enroll-category').textContent = student.category || '—';
-            document.getElementById('enroll-date').textContent = date;
-            document.getElementById('enroll-phone').textContent = student.phone || '—';
+            const accounts = getAccounts();
+            const account = accounts[email];
 
-            // Show enrollment card, hide form
-            document.getElementById('loginSection').style.display = 'none';
+            if (!account) {
+                showError('No account found with this email. Please register first.');
+                return;
+            }
+            if (account.pass !== pass) {
+                showError('Incorrect password. Please try again.');
+                return;
+            }
+
+            showEnrollmentCard(account);
+        }
+
+        function showEnrollmentCard(account) {
+            // Try to find their admission application
+            let appData = null;
+            if (account.studentId) {
+                const raw = localStorage.getItem('studentApplication_' + account.studentId);
+                if (raw) appData = JSON.parse(raw);
+            }
+
+            document.getElementById('enroll-name').textContent = account.name;
+            document.getElementById('enroll-id').textContent = account.studentId ? 'ID: ' + account.studentId : 'No Application ID';
+            document.getElementById('enroll-email').textContent = account.email;
+            document.getElementById('enroll-dob').textContent = account.dob ? new Date(account.dob + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' }) : '—';
+
+            if (appData) {
+                const status = appData.status || 'Pending';
+                const statusClass = { Pending: 'status-pending', Approved: 'status-approved', Rejected: 'status-rejected' }[status] || 'status-pending';
+                document.getElementById('enroll-status').innerHTML = `<span class="status-badge-lg ${statusClass}">${status}</span>`;
+                document.getElementById('enroll-stream').textContent = appData.stream || '—';
+                const courses = Array.isArray(appData.selectedCourses) ? appData.selectedCourses.join(', ') : (appData.course || '—');
+                document.getElementById('enroll-course').textContent = courses;
+                document.getElementById('enroll-date').textContent = appData.submittedAt ? new Date(appData.submittedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' }) : '—';
+            } else {
+                document.getElementById('enroll-status').innerHTML = '<span class="status-badge-lg status-pending">No Application Found</span>';
+                document.getElementById('enroll-stream').textContent = '—';
+                document.getElementById('enroll-course').textContent = '—';
+                document.getElementById('enroll-date').textContent = '—';
+            }
+
+            document.getElementById('authSection').style.display = 'none';
             document.getElementById('enrollmentCard').style.display = 'block';
-        });
+        }
 
-        function resetLogin() {
-            document.getElementById('loginSection').style.display = 'block';
+        function doLogout() {
+            document.getElementById('authSection').style.display = 'block';
             document.getElementById('enrollmentCard').style.display = 'none';
-            document.getElementById('studentLoginForm').reset();
-            document.getElementById('errorMsg').style.display = 'none';
+            document.getElementById('loginForm').reset();
+            clearAlerts();
         }
     </script>
 </body>
