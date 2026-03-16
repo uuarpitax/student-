@@ -265,7 +265,7 @@
                 <div class="form-card-header">
                     <i class="fas fa-user"></i>
                     <h3>Personal Information</h3>
-                    <span>Section 1 of 5</span>
+                    <span>Section 1 of 4</span>
                 </div>
                 <div class="form-card-body">
                     <div class="form-grid-2">
@@ -352,7 +352,7 @@
                 <div class="form-card-header">
                     <i class="fas fa-graduation-cap"></i>
                     <h3>Stream &amp; Course Selection</h3>
-                    <span>Section 2 of 5</span>
+                    <span>Section 2 of 4</span>
                 </div>
                 <div class="form-card-body">
                     <input type="hidden" name="stream" id="streamHidden">
@@ -411,194 +411,33 @@
                 </div>
             </div>
 
-            <!-- ③ 10th Marks -->
+            <!-- ③ Previous Marks -->
             <div class="form-card">
                 <div class="form-card-header">
-                    <i class="fas fa-school"></i>
-                    <h3>10th Standard (SSC) Academic Record</h3>
-                    <span>Section 3 of 5</span>
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Previous Academic Marks</h3>
+                    <span>Section 3 of 4</span>
                 </div>
                 <div class="form-card-body">
-                    <div class="form-grid-3" style="margin-bottom:1.25rem;">
+                    <div class="form-grid-2">
                         <div class="fgroup">
-                            <label>School Name <span class="req">*</span></label>
-                            <input type="text" name="school10" id="school10" placeholder="Full name of school" required>
+                            <label>10th Standard Percentage (%) <span class="req">*</span></label>
+                            <input type="number" name="percentage10" id="percentage10" min="0" max="100" step="0.01" placeholder="e.g. 82.50" required>
                         </div>
                         <div class="fgroup">
-                            <label>Board <span class="req">*</span></label>
-                            <select name="board10" id="board10" required>
-                                <option value="">Select Board</option>
-                                <option>State Board (Maharashtra)</option>
-                                <option>State Board (Karnataka)</option>
-                                <option>CBSE</option>
-                                <option>ICSE</option>
-                                <option>Other State Board</option>
-                            </select>
+                            <label>12th Standard Percentage (%) <span class="req">*</span></label>
+                            <input type="number" name="percentage12" id="percentage12" min="0" max="100" step="0.01" placeholder="e.g. 76.00" required>
                         </div>
-                        <div class="fgroup">
-                            <label>Passing Year <span class="req">*</span></label>
-                            <input type="number" name="year10" id="year10" min="2000" max="2026" placeholder="e.g. 2024" required>
-                        </div>
-                    </div>
-
-                    <p style="font-weight:600;color:var(--navy);font-size:0.9rem;margin:0 0 0.5rem;">Subject-wise Marks</p>
-                    <div style="overflow-x:auto;">
-                    <table class="marks-table">
-                        <thead>
-                            <tr>
-                                <th style="width:30%;">Subject</th>
-                                <th>Max Marks</th>
-                                <th>Marks Obtained</th>
-                                <th>Grade</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>First Language (Marathi/Kannada/Hindi)</td>
-                                <td><input type="number" name="s10_lang1_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s10_lang1_obt" placeholder="e.g. 78" min="0" max="200" id="s10m1"></td>
-                                <td><select name="s10_lang1_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td>Second Language (English)</td>
-                                <td><input type="number" name="s10_lang2_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s10_lang2_obt" placeholder="e.g. 85" min="0" max="200" id="s10m2"></td>
-                                <td><select name="s10_lang2_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td>Mathematics</td>
-                                <td><input type="number" name="s10_math_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s10_math_obt" placeholder="e.g. 92" min="0" max="200" id="s10m3"></td>
-                                <td><select name="s10_math_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td>Science &amp; Technology</td>
-                                <td><input type="number" name="s10_sci_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s10_sci_obt" placeholder="e.g. 88" min="0" max="200" id="s10m4"></td>
-                                <td><select name="s10_sci_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td>Social Science</td>
-                                <td><input type="number" name="s10_soc_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s10_soc_obt" placeholder="e.g. 76" min="0" max="200" id="s10m5"></td>
-                                <td><select name="s10_soc_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td>Optional Subject (if any)</td>
-                                <td><input type="number" name="s10_opt_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s10_opt_obt" placeholder="Optional" min="0" max="200" id="s10m6"></td>
-                                <td><select name="s10_opt_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>Total &amp; Percentage</strong></td>
-                                <td colspan="2">
-                                    Total Marks: <strong id="total10">—</strong> &nbsp;|&nbsp; Percentage: <strong id="pct10">—</strong>
-                                </td>
-                                <td><input type="hidden" name="percentage10" id="percentage10"></td>
-                            </tr>
-                        </tbody>
-                    </table>
                     </div>
                 </div>
             </div>
 
-            <!-- ④ 12th Marks -->
-            <div class="form-card">
-                <div class="form-card-header">
-                    <i class="fas fa-university"></i>
-                    <h3>12th Standard (HSC) Academic Record</h3>
-                    <span>Section 4 of 5</span>
-                </div>
-                <div class="form-card-body">
-                    <div class="form-grid-3" style="margin-bottom:1.25rem;">
-                        <div class="fgroup">
-                            <label>College Name <span class="req">*</span></label>
-                            <input type="text" name="college12" id="college12" placeholder="Full name of college/school" required>
-                        </div>
-                        <div class="fgroup">
-                            <label>Board <span class="req">*</span></label>
-                            <select name="board12" id="board12" required>
-                                <option value="">Select Board</option>
-                                <option>State Board (Maharashtra)</option>
-                                <option>State Board (Karnataka)</option>
-                                <option>CBSE</option>
-                                <option>ICSE / ISC</option>
-                                <option>Other State Board</option>
-                            </select>
-                        </div>
-                        <div class="fgroup">
-                            <label>Passing Year <span class="req">*</span></label>
-                            <input type="number" name="year12" id="year12" min="2000" max="2026" placeholder="e.g. 2026" required>
-                        </div>
-                    </div>
-
-                    <p style="font-weight:600;color:var(--navy);font-size:0.9rem;margin:0 0 0.5rem;">Subject-wise Marks</p>
-                    <div style="overflow-x:auto;">
-                    <table class="marks-table">
-                        <thead>
-                            <tr>
-                                <th style="width:30%;">Subject</th>
-                                <th>Max Marks</th>
-                                <th>Marks Obtained</th>
-                                <th>Grade</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><input type="text" name="s12_sub1_name" placeholder="e.g. English" value="English"></td>
-                                <td><input type="number" name="s12_sub1_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s12_sub1_obt" placeholder="Marks" min="0" max="200" id="s12m1"></td>
-                                <td><select name="s12_sub1_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td><input type="text" name="s12_sub2_name" placeholder="e.g. History" value=""></td>
-                                <td><input type="number" name="s12_sub2_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s12_sub2_obt" placeholder="Marks" min="0" max="200" id="s12m2"></td>
-                                <td><select name="s12_sub2_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td><input type="text" name="s12_sub3_name" placeholder="e.g. Economics" value=""></td>
-                                <td><input type="number" name="s12_sub3_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s12_sub3_obt" placeholder="Marks" min="0" max="200" id="s12m3"></td>
-                                <td><select name="s12_sub3_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td><input type="text" name="s12_sub4_name" placeholder="e.g. Political Science" value=""></td>
-                                <td><input type="number" name="s12_sub4_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s12_sub4_obt" placeholder="Marks" min="0" max="200" id="s12m4"></td>
-                                <td><select name="s12_sub4_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td><input type="text" name="s12_sub5_name" placeholder="e.g. Geography" value=""></td>
-                                <td><input type="number" name="s12_sub5_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s12_sub5_obt" placeholder="Marks" min="0" max="200" id="s12m5"></td>
-                                <td><select name="s12_sub5_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr>
-                                <td><input type="text" name="s12_sub6_name" placeholder="Optional subject" value=""></td>
-                                <td><input type="number" name="s12_sub6_max" value="100" min="0" max="200"></td>
-                                <td><input type="number" name="s12_sub6_obt" placeholder="Marks" min="0" max="200" id="s12m6"></td>
-                                <td><select name="s12_sub6_grade"><option value="">—</option><option>O</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>Total &amp; Percentage</strong></td>
-                                <td colspan="2">
-                                    Total Marks: <strong id="total12">—</strong> &nbsp;|&nbsp; Percentage: <strong id="pct12">—</strong>
-                                </td>
-                                <td><input type="hidden" name="percentage12" id="percentage12"></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ⑤ Additional Info -->
+            <!-- ④ Additional Info -->
             <div class="form-card">
                 <div class="form-card-header">
                     <i class="fas fa-info-circle"></i>
                     <h3>Additional Information</h3>
-                    <span>Section 5 of 5</span>
+                    <span>Section 4 of 4</span>
                 </div>
                 <div class="form-card-body">
                     <div class="form-grid-2">
@@ -635,7 +474,7 @@
                         <button type="submit" class="btn" id="submitBtn">
                             <i class="fas fa-paper-plane"></i> &nbsp;Submit Application
                         </button>
-                        <button type="reset" class="btn outline" style="color:var(--navy);border:2px solid var(--navy);" onclick="resetCalc()">
+                        <button type="reset" class="btn outline" style="color:var(--navy);border:2px solid var(--navy);">
                             <i class="fas fa-redo"></i> &nbsp;Clear Form
                         </button>
                     </div>
@@ -656,44 +495,6 @@
             const stream = selected ? (selected.getAttribute('data-stream') || '') : '';
             document.getElementById('streamHidden').value = stream;
         });
-
-        // ── Auto-calculate 10th total & percentage ──
-        function calcMarks(ids, totalEl, pctEl, hiddenEl, maxIds) {
-            let total = 0, maxTotal = 0, count = 0;
-            ids.forEach((id, i) => {
-                const v = parseFloat(document.getElementById(id).value) || 0;
-                const mEl = document.querySelector(`[name="${maxIds[i]}"]`);
-                const m = mEl ? (parseFloat(mEl.value) || 100) : 100;
-                if (v > 0) { total += v; maxTotal += m; count++; }
-            });
-            if (count > 0) {
-                const pct = ((total / maxTotal) * 100).toFixed(2);
-                document.getElementById(totalEl).textContent = total + ' / ' + maxTotal;
-                document.getElementById(pctEl).textContent = pct + '%';
-                document.getElementById(hiddenEl).value = pct;
-            } else {
-                document.getElementById(totalEl).textContent = '—';
-                document.getElementById(pctEl).textContent = '—';
-                document.getElementById(hiddenEl).value = '';
-            }
-        }
-
-        const marks10Ids = ['s10m1','s10m2','s10m3','s10m4','s10m5','s10m6'];
-        const max10Names = ['s10_lang1_max','s10_lang2_max','s10_math_max','s10_sci_max','s10_soc_max','s10_opt_max'];
-        marks10Ids.forEach(id => {
-            document.getElementById(id).addEventListener('input', () => calcMarks(marks10Ids, 'total10', 'pct10', 'percentage10', max10Names));
-        });
-
-        const marks12Ids = ['s12m1','s12m2','s12m3','s12m4','s12m5','s12m6'];
-        const max12Names = ['s12_sub1_max','s12_sub2_max','s12_sub3_max','s12_sub4_max','s12_sub5_max','s12_sub6_max'];
-        marks12Ids.forEach(id => {
-            document.getElementById(id).addEventListener('input', () => calcMarks(marks12Ids, 'total12', 'pct12', 'percentage12', max12Names));
-        });
-
-        function resetCalc() {
-            ['total10','total12'].forEach(id => document.getElementById(id).textContent = '—');
-            ['pct10','pct12'].forEach(id => document.getElementById(id).textContent = '—');
-        }
 
         // ── Form submission ──
         document.getElementById('admissionForm').addEventListener('submit', function (e) {
