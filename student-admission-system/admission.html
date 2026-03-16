@@ -355,19 +355,36 @@
                     <span>Section 2 of 5</span>
                 </div>
                 <div class="form-card-body">
+                    <input type="hidden" name="stream" id="streamHidden">
                     <div class="form-grid-2">
-                        <div class="fgroup">
-                            <label>Academic Stream <span class="req">*</span></label>
-                            <select name="stream" id="streamSelect" required>
-                                <option value="">Select Stream</option>
-                                <option value="Arts">Arts</option>
-                                <option value="Science">Science</option>
-                            </select>
-                        </div>
-                        <div class="fgroup">
+                        <div class="fgroup span-2">
                             <label>Course Applying For <span class="req">*</span></label>
                             <select name="course" id="courseSelect" required>
-                                <option value="">Select Stream First</option>
+                                <option value="">— Select a Course —</option>
+                                <optgroup label="Arts (B.A.)">
+                                    <option value="B.A. Economics" data-stream="Arts">B.A. Economics</option>
+                                    <option value="B.A. English" data-stream="Arts">B.A. English</option>
+                                    <option value="B.A. Geography" data-stream="Arts">B.A. Geography</option>
+                                    <option value="B.A. Hindi" data-stream="Arts">B.A. Hindi</option>
+                                    <option value="B.A. History" data-stream="Arts">B.A. History</option>
+                                    <option value="B.A. Marathi" data-stream="Arts">B.A. Marathi</option>
+                                    <option value="B.A. Psychology" data-stream="Arts">B.A. Psychology</option>
+                                    <option value="B.A. Political Science" data-stream="Arts">B.A. Political Science</option>
+                                    <option value="B.A. Sanskrit" data-stream="Arts">B.A. Sanskrit</option>
+                                    <option value="B.A. Journalism & Mass Communication" data-stream="Arts">B.A. Journalism &amp; Mass Communication</option>
+                                </optgroup>
+                                <optgroup label="Science (B.Sc.)">
+                                    <option value="B.Sc. Biotechnology" data-stream="Science">B.Sc. Biotechnology</option>
+                                    <option value="B.Sc. Botany" data-stream="Science">B.Sc. Botany</option>
+                                    <option value="B.Sc. Chemistry" data-stream="Science">B.Sc. Chemistry</option>
+                                    <option value="B.Sc. Computer Science" data-stream="Science">B.Sc. Computer Science</option>
+                                    <option value="B.Sc. Electronics" data-stream="Science">B.Sc. Electronics</option>
+                                    <option value="B.Sc. Mathematics" data-stream="Science">B.Sc. Mathematics</option>
+                                    <option value="B.Sc. Microbiology" data-stream="Science">B.Sc. Microbiology</option>
+                                    <option value="B.Sc. Physics" data-stream="Science">B.Sc. Physics</option>
+                                    <option value="B.Sc. Statistics" data-stream="Science">B.Sc. Statistics</option>
+                                    <option value="B.Sc. Zoology" data-stream="Science">B.Sc. Zoology</option>
+                                </optgroup>
                             </select>
                         </div>
                         <div class="fgroup">
@@ -633,29 +650,11 @@
     </footer>
 
     <script>
-        // ── Course lists ──
-        const courseMap = {
-            Arts: [
-                'B.A. Economics', 'B.A. English', 'B.A. Geography', 'B.A. Hindi',
-                'B.A. History', 'B.A. Marathi', 'B.A. Psychology', 'B.A. Political Science',
-                'B.A. Sanskrit', 'B.A. Journalism & Mass Communication'
-            ],
-            Science: [
-                'B.Sc. Biotechnology', 'B.Sc. Botany', 'B.Sc. Chemistry',
-                'B.Sc. Computer Science', 'B.Sc. Electronics', 'B.Sc. Mathematics',
-                'B.Sc. Microbiology', 'B.Sc. Physics', 'B.Sc. Statistics', 'B.Sc. Zoology'
-            ]
-        };
-
-        document.getElementById('streamSelect').addEventListener('change', function () {
-            const courseSelect = document.getElementById('courseSelect');
-            courseSelect.innerHTML = '<option value="">Select Course</option>';
-            const courses = courseMap[this.value] || [];
-            courses.forEach(c => {
-                const opt = document.createElement('option');
-                opt.value = c; opt.textContent = c;
-                courseSelect.appendChild(opt);
-            });
+        // ── Auto-detect stream from selected course ──
+        document.getElementById('courseSelect').addEventListener('change', function () {
+            const selected = this.options[this.selectedIndex];
+            const stream = selected ? (selected.getAttribute('data-stream') || '') : '';
+            document.getElementById('streamHidden').value = stream;
         });
 
         // ── Auto-calculate 10th total & percentage ──
@@ -727,7 +726,7 @@
             fd.forEach((v, k) => { data[k] = v; });
 
             // Extra computed fields
-            data.stream = document.getElementById('streamSelect').value;
+            data.stream = document.getElementById('streamHidden').value;
             data.selectedCourses = [document.getElementById('courseSelect').value];
             data.studentId = 'STU' + Date.now();
             data.submittedAt = new Date().toISOString();
@@ -751,7 +750,7 @@
             document.getElementById('admissionForm').style.display = 'block';
             document.getElementById('successScreen').style.display = 'none';
             resetCalc();
-            document.getElementById('courseSelect').innerHTML = '<option value="">Select Stream First</option>';
+            document.getElementById('streamHidden').value = '';
             window.scrollTo({ top: 0, behavior: 'smooth' });
             document.getElementById('submitBtn').disabled = false;
             document.getElementById('submitBtn').innerHTML = '<i class="fas fa-paper-plane"></i> &nbsp;Submit Application';
