@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login & Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f5;
+            margin: 0;
+        }
+
+        /* LOGIN */
+        .login-box {
+            width: 300px;
+            margin: 120px auto;
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 14px;
+            background: #1f3c88;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #error {
+            color: red;
+            font-size: 14px;
+        }
+
+        /* DASHBOARD */
+        #dashboard {
+            display: none;
+        }
+
+        header {
+            background: #1f3c88;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .controls {
+            width: 95%;
+            margin: 15px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ADMIN LOGIN -->
+<div class="login-box" id="loginBox">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="error"></p>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="dashboard">
+    <header>
+        <h2>Student Admission Dashboard</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search Student" onkeyup="searchStudent()">
+        <button onclick="sortStudents()">Sort by Percentage</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Percentage</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+</div>
+
+<script>
+    /* LOGIN */
+    function login() {
+        let u = document.getElementById("username").value;
+        let p = document.getElementById("password").value;
+
+        if (u === "admin" && p === "admin123") {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("dashboard").style.display = "block";
+            loadStudents();
+        } else {
+            document.getElementById("error").innerText = "Invalid Username or Password";
+        }
+    }
+
+    function logout() {
+        document.getElementById("dashboard").style.display = "none";
+        document.getElementById("loginBox").style.display = "block";
+    }
+
+    /* STUDENT DATA */
+    function loadStudents() {
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        let table = document.getElementById("studentTable");
+        table.innerHTML = "";
+
+        students.forEach((s, i) => {
+            table.innerHTML += `
+            <tr>
+                <td>${s.name}</td>
+                <td>${s.email}</td>
+                <td>${s.course}</td>
+                <td>${s.percentage}</td>
+                <td><button onclick="deleteStudent(${i})">Delete</button></td>
+            </tr>`;
+        });
+    }
+
+    function deleteStudent(i) {
+        let students = JSON.parse(localStorage.getItem("students"));
+        students.splice(i, 1);
+        localStorage.setItem("students", JSON.stringify(students));
+        loadStudents();
+    }
+
+    function sortStudents() {
+        let students = JSON.parse(localStorage.getItem("students"));
+        students.sort((a, b) => b.percentage - a.percentage);
+        localStorage.setItem("students", JSON.stringify(students));
+        loadStudents();
+    }
+
+    function searchStudent() {
+        let value = document.getElementById("search").value.toLowerCase();
+        let rows = document.querySelectorAll("#studentTable tr");
+
+        rows.forEach(row => {
+            row.style.display = row.children[0].innerText.toLowerCase().includes(value)
+                ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apply to our institution using this admission form.">
+    <title>Admission Form - hpt arts and ryk science collge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:400,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L3 7v7c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="currentColor"/></svg>
+                </div>
+                <div class="title">hpt arts and ryk science collge</div>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="admissions.html">Admissions</a>
+                <a href="about.html">About</a>
+                <a href="departments.html">Departments</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-intro">
+            <div class="container">
+                <h1>Student Admission Form</h1>
+                <p>Application form for admission to our institution following the Indian education system standards.</p>
+            </div>
+        </section>
+        <form id="admissionForm" class="card">
+            <div class="container">
+                <h2>Choose Your Academic Stream</h2>
+                <p>Select your preferred stream to view available courses and start your application.</p>
+                
+                <!-- Stream Selection Grid -->
+                <div class="stream-grid">
+                    <div class="stream-card" data-stream="Arts">
+                        <div class="stream-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Arts</h3>
+                        <p>Humanities, Social Sciences, Languages, and Creative Studies</p>
+                        <button class="show-courses-btn" data-stream="Arts">Show Courses</button>
+                        <div class="courses-list" style="display: none;">
+                            <h4>All Courses:</h4>
+                            <ul>
+                                <li>Bachelor of Arts (B.A.)</li>
+                                <li>Master of Arts (M.A.)</li>
+                                <li>Economics</li>
+                                <li>English</li>
+                                <li>Geography</li>
+                                <li>Hindi</li>
+                                <li>History</li>
+                                <li>Marathi</li>
+                                <li>Psychology</li>
+                                <li>Political Science</li>
+                                <li>Sanskrit</li>
+                                <li>Journalism and Mass Communication</li>
+                                <li>Library and Information Science</li>
+                                <li>Sociology</li>
+                            </ul>
+                        </div>
+                        <div class="course-selection" style="display: none;">
+                            <h4>Select Your Course(s):</h4>
+                            <p>You can select multiple courses if interested in more than one.</p>
+                            <div class="course-options">
+                                <!-- Courses will be populated dynamically -->
+                            </div>
+                            <button class="proceed-btn" style="display: none;">Proceed to Application</button>
+                        </div>
+                        <small class="click-hint">Click 'Show Courses' to view courses</small>
+                    </div>
+                    <div class="stream-card" data-stream="Science">
+                        <div class="stream-icon">
+                            <i class="fas fa-flask-vial"></i>
+                        </div>
+                        <h3>Science</h3>
+                        <p>Physics, Chemistry, Biology, Mathematics, and Technology</p>
+                        <button class="show-courses-btn" data-stream="Science">Show Courses</button>
+                        <div class="courses-list" style="display: none;">
+                            <h4>All Courses:</h4>
+                            <ul>
+                                <li>Bachelor of Science (B.Sc.)</li>
+                                <li>Master of Science (M.Sc.)</li>
+                                <li>BCA (Computer Applications)</li>
+                                <li>Computer Science</li>
+                                <li>Biotechnology</li>
+                                <li>Botany</li>
+                                <li>Chemistry</li>
+                                <li>Electronics</li>
+                                <li>Mathematics</li>
+                                <li>Microbiology</li>
+                                <li>Physics</li>
+                                <li>Statistics</li>
+                                <li>Zoology</li>
+                            </ul>
+                        </div>
+                        <div class="course-selection" style="display: none;">
+                            <h4>Select Your Course(s):</h4>
+                            <p>You can select multiple courses if interested in more than one.</p>
+                            <div class="course-options">
+                                <!-- Courses will be populated dynamically -->
+                            </div>
+                            <button class="proceed-btn" style="display: none;">Proceed to Application</button>
+                        </div>
+                        <small class="click-hint">Click 'Show Courses' to view courses</small>
+                    </div>
+                </div>
+
+                <!-- Course Selection (Hidden by default) -->
+                <div id="courseSelection" class="course-selection-form" style="display: none;">
+                    <h3>Complete Your Application</h3>
+                    
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h4>Personal Information</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">Date of Birth *</label>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fatherName">Father's Name</label>
+                                <input type="text" id="fatherName" name="fatherName">
+                            </div>
+                            <div class="form-group">
+                                <label for="motherName">Mother's Name</label>
+                                <input type="text" id="motherName" name="motherName">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Mobile Number *</label>
+                                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Information -->
+                    <div class="form-section">
+                        <h4>Education Information</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="class">Class / Level Applying For *</label>
+                                <select id="class" name="class" required>
+                                    <option value="">Select Class</option>
+                                    <option value="10th">10th</option>
+                                    <option value="12th">12th</option>
+                                    <option value="Undergraduate">Undergraduate</option>
+                                    <option value="Postgraduate">Postgraduate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="board">Board / University *</label>
+                                <select id="board" name="board" required>
+                                    <option value="">Select Board</option>
+                                    <option value="CBSE">CBSE</option>
+                                    <option value="ICSE">ICSE</option>
+                                    <option value="State Board">State Board</option>
+                                    <option value="IB">International Baccalaureate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="course">Select Course *</label>
+                                <select id="course" name="course" required>
+                                    <option value="">Select Course</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="percentage10">10th Marks / Percentage (%)</label>
+                                <input type="number" id="percentage10" name="percentage10" min="0" max="100" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="percentage12">12th Marks / Percentage (%)</label>
+                                <input type="number" id="percentage12" name="percentage12" min="0" max="100" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="entranceExam">Entrance Exam Score (JEE/NEET/CAT)</label>
+                                <input type="number" id="entranceExam" name="entranceExam" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category & Address -->
+                    <div class="form-section">
+                        <h4>Additional Information</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="General">General</option>
+                                    <option value="SC">SC (Scheduled Caste)</option>
+                                    <option value="ST">ST (Scheduled Tribe)</option>
+                                    <option value="OBC">OBC (Other Backward Class)</option>
+                                    <option value="EWS">EWS (Economically Weaker Section)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State of Domicile *</label>
+                                <input type="text" id="state" name="state" placeholder="e.g., Maharashtra, Karnataka" required>
+                            </div>
+                            <div class="form-group full">
+                                <label for="address">Residential Address *</label>
+                                <textarea id="address" name="address" rows="2" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City / Town</label>
+                                <input type="text" id="city" name="city">
+                            </div>
+                            <div class="form-group">
+                                <label for="pincode">Pin Code</label>
+                                <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Remarks -->
+                    <div class="form-section">
+                        <div class="form-group full">
+                            <label for="notes">Additional Information / Remarks</label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Any relevant information you'd like to share..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn">Submit Application</button>
+                        <button type="reset" class="btn outline">Clear Form</button>
+                        <button type="button" id="backToStreams" class="btn outline">Back to Streams</button>
+                    </div>
+                </div>
+
+                <input type="hidden" id="stream" name="stream" required>
+                <input type="hidden" id="selectedCourses" name="selectedCourses" required>
+            </div>
+        </form>
+    </main>
+    <script src="script.js"></script>
+    <footer>
+        <p>&copy; 2026 hpt arts and ryk science collge. All rights reserved. | <a href="contact.html">Contact</a></p>
+    </footer>
+</body>
+</html>
