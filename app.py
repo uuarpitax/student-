@@ -4,104 +4,22 @@ import io
 from datetime import datetime
 from flask import (Flask, render_template, request, redirect, url_for,
                    session, flash, jsonify, make_response)
-from flask_sqlalchemy import SQLAlchemy
+from models import db, AdmissionApplication, ContactMessage, StudentAccount
+
+# ─────────────────────────────────────────────
+# APP CONFIGURATION
+# ─────────────────────────────────────────────
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'hpt-ryk-nashik-college-2026-secret')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///college.db'
+
+# Store database.db in the project root
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(BASE_DIR, 'database.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-db = SQLAlchemy(app)
-
-# ─────────────────────────────────────────────
-# DATABASE MODELS
-# ─────────────────────────────────────────────
-
-class AdmissionApplication(db.Model):
-    __tablename__ = 'admission_applications'
-    id            = db.Column(db.Integer, primary_key=True)
-    student_id    = db.Column(db.String(50), unique=True, nullable=False)
-    name          = db.Column(db.String(200), nullable=False)
-    dob           = db.Column(db.String(20))
-    father_name   = db.Column(db.String(200))
-    mother_name   = db.Column(db.String(200))
-    gender        = db.Column(db.String(20))
-    nationality   = db.Column(db.String(50))
-    phone         = db.Column(db.String(15))
-    email         = db.Column(db.String(200))
-    religion      = db.Column(db.String(50))
-    address       = db.Column(db.Text)
-    city          = db.Column(db.String(100))
-    district      = db.Column(db.String(100))
-    state         = db.Column(db.String(100))
-    pincode       = db.Column(db.String(10))
-    stream        = db.Column(db.String(50))
-    course        = db.Column(db.String(200))
-    academic_year = db.Column(db.String(20))
-    category      = db.Column(db.String(50))
-    board10       = db.Column(db.String(100))
-    percentage10  = db.Column(db.Float)
-    year10        = db.Column(db.Integer)
-    board12       = db.Column(db.String(100))
-    percentage12  = db.Column(db.Float)
-    year12        = db.Column(db.Integer)
-    scholarship   = db.Column(db.String(100))
-    sports        = db.Column(db.String(200))
-    guardian      = db.Column(db.String(200))
-    guardian_phone= db.Column(db.String(15))
-    notes         = db.Column(db.Text)
-    status        = db.Column(db.String(20), default='Pending')
-    submitted_at  = db.Column(db.DateTime, default=datetime.utcnow)
-
-    def to_dict(self):
-        return {
-            'id':           self.id,
-            'studentId':    self.student_id,
-            'name':         self.name,
-            'dob':          self.dob,
-            'fatherName':   self.father_name,
-            'motherName':   self.mother_name,
-            'gender':       self.gender,
-            'phone':        self.phone,
-            'email':        self.email,
-            'city':         self.city,
-            'state':        self.state,
-            'stream':       self.stream,
-            'course':       self.course,
-            'category':     self.category,
-            'board10':      self.board10,
-            'percentage10': self.percentage10,
-            'year10':       self.year10,
-            'board12':      self.board12,
-            'percentage12': self.percentage12,
-            'year12':       self.year12,
-            'status':       self.status,
-            'submittedAt':  self.submitted_at.isoformat() if self.submitted_at else None,
-        }
-
-
-class ContactMessage(db.Model):
-    __tablename__ = 'contact_messages'
-    id           = db.Column(db.Integer, primary_key=True)
-    name         = db.Column(db.String(200))
-    phone        = db.Column(db.String(15))
-    email        = db.Column(db.String(200))
-    enquiry_type = db.Column(db.String(100))
-    subject      = db.Column(db.String(300))
-    message      = db.Column(db.Text)
-    submitted_at = db.Column(db.DateTime, default=datetime.utcnow)
-
-
-class StudentAccount(db.Model):
-    __tablename__ = 'student_accounts'
-    id         = db.Column(db.Integer, primary_key=True)
-    name       = db.Column(db.String(200), nullable=False)
-    email      = db.Column(db.String(200), unique=True, nullable=False)
-    student_id = db.Column(db.String(50))
-    dob        = db.Column(db.String(20))
-    password   = db.Column(db.String(200), nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-
+# Initialise database with app
+db.init_app(app)
 
 # ─────────────────────────────────────────────
 # HELPERS
@@ -109,6 +27,7 @@ class StudentAccount(db.Model):
 
 ADMIN_USER = 'admin'
 ADMIN_PASS = 'admin123'
+
 
 def admin_required(f):
     from functools import wraps
@@ -120,6 +39,7 @@ def admin_required(f):
         return f(*args, **kwargs)
     return decorated
 
+
 def student_required(f):
     from functools import wraps
     @wraps(f)
@@ -129,6 +49,7 @@ def student_required(f):
             return redirect(url_for('student_login'))
         return f(*args, **kwargs)
     return decorated
+
 
 def make_student_id():
     import time
@@ -161,7 +82,7 @@ def research():
 
 
 # ─────────────────────────────────────────────
-# CONTACT
+# CONTACT FORM
 # ─────────────────────────────────────────────
 
 @app.route('/contact', methods=['GET', 'POST'])
@@ -182,17 +103,21 @@ def contact():
         if errors:
             return jsonify({'success': False, 'errors': errors}), 400
 
-        msg = ContactMessage(
-            name         = name,
-            phone        = phone,
-            email        = email,
-            enquiry_type = request.form.get('enquiryType', ''),
-            subject      = subject,
-            message      = message,
-        )
-        db.session.add(msg)
-        db.session.commit()
-        return jsonify({'success': True, 'message': 'Message sent successfully!'})
+        try:
+            msg = ContactMessage(
+                name         = name,
+                phone        = phone,
+                email        = email,
+                enquiry_type = request.form.get('enquiryType', ''),
+                subject      = subject,
+                message      = message,
+            )
+            db.session.add(msg)
+            db.session.commit()
+            return jsonify({'success': True, 'message': 'Your message has been saved. We will get back to you soon!'})
+        except Exception as e:
+            db.session.rollback()
+            return jsonify({'success': False, 'errors': ['Database error. Please try again.']}), 500
 
     return render_template('contact.html')
 
@@ -205,59 +130,64 @@ def contact():
 def admission():
     if request.method == 'POST':
         errors = []
-        required = ['name', 'dob', 'fatherName', 'motherName', 'gender',
-                    'phone', 'email', 'address', 'city', 'state',
-                    'course', 'category', 'percentage10', 'year10',
-                    'percentage12', 'year12']
-        data = {k: request.form.get(k, '').strip() for k in request.form}
+        required_fields = ['name', 'dob', 'fatherName', 'motherName', 'gender',
+                           'phone', 'email', 'address', 'city', 'state',
+                           'course', 'category', 'percentage10', 'year10',
+                           'percentage12', 'year12']
 
-        for field in required:
+        for field in required_fields:
             if not request.form.get(field, '').strip():
                 errors.append(f'{field} is required.')
 
         if errors:
             return jsonify({'success': False, 'errors': errors}), 400
 
-        sid = make_student_id()
-        course = request.form.get('course', '')
-        stream = 'Arts' if course.startswith('B.A.') else ('Science' if course.startswith('B.Sc.') else '')
+        try:
+            sid = make_student_id()
+            course = request.form.get('course', '')
+            stream = ('Arts' if course.startswith('B.A.')
+                      else 'Science' if course.startswith('B.Sc.') else '')
 
-        app_obj = AdmissionApplication(
-            student_id    = sid,
-            name          = request.form.get('name', ''),
-            dob           = request.form.get('dob', ''),
-            father_name   = request.form.get('fatherName', ''),
-            mother_name   = request.form.get('motherName', ''),
-            gender        = request.form.get('gender', ''),
-            nationality   = request.form.get('nationality', ''),
-            phone         = request.form.get('phone', ''),
-            email         = request.form.get('email', ''),
-            religion      = request.form.get('religion', ''),
-            address       = request.form.get('address', ''),
-            city          = request.form.get('city', ''),
-            district      = request.form.get('district', ''),
-            state         = request.form.get('state', ''),
-            pincode       = request.form.get('pincode', ''),
-            stream        = stream,
-            course        = course,
-            academic_year = request.form.get('academicYear', ''),
-            category      = request.form.get('category', ''),
-            board10       = request.form.get('board10', ''),
-            percentage10  = float(request.form.get('percentage10', 0) or 0),
-            year10        = int(request.form.get('year10', 0) or 0),
-            board12       = request.form.get('board12', ''),
-            percentage12  = float(request.form.get('percentage12', 0) or 0),
-            year12        = int(request.form.get('year12', 0) or 0),
-            scholarship   = request.form.get('scholarshipApply', ''),
-            sports        = request.form.get('sports', ''),
-            guardian      = request.form.get('guardian', ''),
-            guardian_phone= request.form.get('guardianPhone', ''),
-            notes         = request.form.get('notes', ''),
-            status        = 'Pending',
-        )
-        db.session.add(app_obj)
-        db.session.commit()
-        return jsonify({'success': True, 'studentId': sid})
+            application = AdmissionApplication(
+                student_id    = sid,
+                name          = request.form.get('name', ''),
+                dob           = request.form.get('dob', ''),
+                father_name   = request.form.get('fatherName', ''),
+                mother_name   = request.form.get('motherName', ''),
+                gender        = request.form.get('gender', ''),
+                nationality   = request.form.get('nationality', ''),
+                phone         = request.form.get('phone', ''),
+                email         = request.form.get('email', ''),
+                religion      = request.form.get('religion', ''),
+                address       = request.form.get('address', ''),
+                city          = request.form.get('city', ''),
+                district      = request.form.get('district', ''),
+                state         = request.form.get('state', ''),
+                pincode       = request.form.get('pincode', ''),
+                stream        = stream,
+                course        = course,
+                academic_year = request.form.get('academicYear', ''),
+                category      = request.form.get('category', ''),
+                board10       = request.form.get('board10', ''),
+                percentage10  = float(request.form.get('percentage10', 0) or 0),
+                year10        = int(request.form.get('year10', 0) or 0),
+                board12       = request.form.get('board12', ''),
+                percentage12  = float(request.form.get('percentage12', 0) or 0),
+                year12        = int(request.form.get('year12', 0) or 0),
+                scholarship   = request.form.get('scholarshipApply', ''),
+                sports        = request.form.get('sports', ''),
+                guardian      = request.form.get('guardian', ''),
+                guardian_phone= request.form.get('guardianPhone', ''),
+                notes         = request.form.get('notes', ''),
+                status        = 'Pending',
+            )
+            db.session.add(application)
+            db.session.commit()
+            return jsonify({'success': True, 'studentId': sid})
+
+        except Exception as e:
+            db.session.rollback()
+            return jsonify({'success': False, 'errors': ['Database error while saving application. Please try again.']}), 500
 
     return render_template('admission.html')
 
@@ -272,6 +202,7 @@ def student_login():
         return redirect(url_for('student_portal'))
     return render_template('student_login.html')
 
+
 @app.route('/student/register', methods=['POST'])
 def student_register():
     name       = request.form.get('name', '').strip()
@@ -283,37 +214,47 @@ def student_register():
     if not all([name, email, dob, password]):
         return jsonify({'success': False, 'error': 'All required fields must be filled.'}), 400
 
-    if StudentAccount.query.filter_by(email=email).first():
-        return jsonify({'success': False, 'error': 'An account with this email already exists.'}), 400
+    try:
+        if StudentAccount.query.filter_by(email=email).first():
+            return jsonify({'success': False, 'error': 'An account with this email already exists.'}), 400
 
-    acc = StudentAccount(name=name, email=email, student_id=student_id, dob=dob, password=password)
-    db.session.add(acc)
-    db.session.commit()
-    return jsonify({'success': True, 'message': 'Account created! You can now sign in.'})
+        acc = StudentAccount(name=name, email=email, student_id=student_id, dob=dob, password=password)
+        db.session.add(acc)
+        db.session.commit()
+        return jsonify({'success': True, 'message': 'Account created! You can now sign in.'})
+
+    except Exception:
+        db.session.rollback()
+        return jsonify({'success': False, 'error': 'Database error. Please try again.'}), 500
+
 
 @app.route('/student/login', methods=['POST'])
 def student_login_post():
     email    = request.form.get('email', '').strip().lower()
     password = request.form.get('password', '').strip()
 
-    acc = StudentAccount.query.filter_by(email=email).first()
-    if not acc:
-        return jsonify({'success': False, 'error': 'No account found with this email.'}), 401
-    if acc.password != password:
-        return jsonify({'success': False, 'error': 'Incorrect password.'}), 401
+    try:
+        acc = StudentAccount.query.filter_by(email=email).first()
+        if not acc:
+            return jsonify({'success': False, 'error': 'No account found with this email.'}), 401
+        if acc.password != password:
+            return jsonify({'success': False, 'error': 'Incorrect password.'}), 401
 
-    session['student_id']    = acc.id
-    session['student_name']  = acc.name
-    session['student_email'] = acc.email
+        session['student_id']    = acc.id
+        session['student_name']  = acc.name
+        session['student_email'] = acc.email
 
-    # Try to find linked application
-    app_data = None
-    if acc.student_id:
-        app_obj = AdmissionApplication.query.filter_by(student_id=acc.student_id).first()
-        if app_obj:
-            app_data = app_obj.to_dict()
+        app_data = None
+        if acc.student_id:
+            app_obj = AdmissionApplication.query.filter_by(student_id=acc.student_id).first()
+            if app_obj:
+                app_data = app_obj.to_dict()
 
-    return jsonify({'success': True, 'name': acc.name, 'studentId': acc.student_id, 'appData': app_data})
+        return jsonify({'success': True, 'name': acc.name, 'studentId': acc.student_id, 'appData': app_data})
+
+    except Exception:
+        return jsonify({'success': False, 'error': 'Database error. Please try again.'}), 500
+
 
 @app.route('/student/portal')
 @student_required
@@ -323,6 +264,7 @@ def student_portal():
     if acc and acc.student_id:
         app_obj = AdmissionApplication.query.filter_by(student_id=acc.student_id).first()
     return render_template('student_portal.html', account=acc, application=app_obj)
+
 
 @app.route('/student/logout')
 def student_logout():
@@ -349,10 +291,12 @@ def admin_login():
         flash('Invalid username or password.', 'error')
     return render_template('admin_login.html')
 
+
 @app.route('/admin/logout')
 def admin_logout():
     session.pop('admin_logged_in', None)
     return redirect(url_for('admin_login'))
+
 
 @app.route('/admin-dashboard')
 @admin_required
@@ -367,69 +311,99 @@ def admin_dashboard():
 @app.route('/api/students')
 @admin_required
 def api_students():
-    apps = AdmissionApplication.query.order_by(AdmissionApplication.submitted_at.desc()).all()
-    return jsonify([a.to_dict() for a in apps])
+    try:
+        apps = AdmissionApplication.query.order_by(AdmissionApplication.submitted_at.desc()).all()
+        return jsonify([a.to_dict() for a in apps])
+    except Exception:
+        return jsonify({'error': 'Database error'}), 500
+
 
 @app.route('/api/students/<int:app_id>/status', methods=['POST'])
 @admin_required
 def api_update_status(app_id):
-    app_obj = AdmissionApplication.query.get_or_404(app_id)
-    status = request.json.get('status')
-    if status not in ('Pending', 'Approved', 'Rejected'):
-        return jsonify({'error': 'Invalid status'}), 400
-    app_obj.status = status
-    db.session.commit()
-    return jsonify({'success': True, 'status': status})
+    try:
+        application = AdmissionApplication.query.get_or_404(app_id)
+        status = request.json.get('status')
+        if status not in ('Pending', 'Approved', 'Rejected'):
+            return jsonify({'error': 'Invalid status value'}), 400
+        application.status = status
+        db.session.commit()
+        return jsonify({'success': True, 'status': status})
+    except Exception:
+        db.session.rollback()
+        return jsonify({'error': 'Database error'}), 500
+
 
 @app.route('/api/students/<int:app_id>', methods=['DELETE'])
 @admin_required
 def api_delete_student(app_id):
-    app_obj = AdmissionApplication.query.get_or_404(app_id)
-    db.session.delete(app_obj)
-    db.session.commit()
-    return jsonify({'success': True})
+    try:
+        application = AdmissionApplication.query.get_or_404(app_id)
+        db.session.delete(application)
+        db.session.commit()
+        return jsonify({'success': True})
+    except Exception:
+        db.session.rollback()
+        return jsonify({'error': 'Database error'}), 500
+
 
 @app.route('/api/stats')
 @admin_required
 def api_stats():
-    total    = AdmissionApplication.query.count()
-    pending  = AdmissionApplication.query.filter_by(status='Pending').count()
-    approved = AdmissionApplication.query.filter_by(status='Approved').count()
-    arts     = AdmissionApplication.query.filter_by(stream='Arts').count()
-    science  = AdmissionApplication.query.filter_by(stream='Science').count()
-    return jsonify({'total': total, 'pending': pending, 'approved': approved,
-                    'arts': arts, 'science': science})
+    try:
+        total    = AdmissionApplication.query.count()
+        pending  = AdmissionApplication.query.filter_by(status='Pending').count()
+        approved = AdmissionApplication.query.filter_by(status='Approved').count()
+        arts     = AdmissionApplication.query.filter_by(stream='Arts').count()
+        science  = AdmissionApplication.query.filter_by(stream='Science').count()
+        return jsonify({'total': total, 'pending': pending, 'approved': approved,
+                        'arts': arts, 'science': science})
+    except Exception:
+        return jsonify({'error': 'Database error'}), 500
+
 
 @app.route('/api/export/csv')
 @admin_required
 def api_export_csv():
-    apps = AdmissionApplication.query.order_by(AdmissionApplication.submitted_at.desc()).all()
-    si = io.StringIO()
-    writer = csv.writer(si)
-    writer.writerow(['StudentID','Name','DOB','Father','Mother','Gender','Phone','Email',
-                     'City','State','Stream','Course','Category','Board10','Pct10','Year10',
-                     'Board12','Pct12','Year12','Scholarship','Status','SubmittedAt'])
-    for a in apps:
-        writer.writerow([a.student_id, a.name, a.dob, a.father_name, a.mother_name,
-                         a.gender, a.phone, a.email, a.city, a.state, a.stream, a.course,
-                         a.category, a.board10, a.percentage10, a.year10,
-                         a.board12, a.percentage12, a.year12, a.scholarship,
-                         a.status, a.submitted_at])
-    output = make_response(si.getvalue())
-    output.headers['Content-Disposition'] = 'attachment; filename=students.csv'
-    output.headers['Content-Type'] = 'text/csv'
-    return output
+    try:
+        apps = AdmissionApplication.query.order_by(AdmissionApplication.submitted_at.desc()).all()
+        si = io.StringIO()
+        writer = csv.writer(si)
+        writer.writerow(['StudentID', 'Name', 'DOB', 'Father', 'Mother', 'Gender',
+                         'Phone', 'Email', 'City', 'State', 'Stream', 'Course',
+                         'Category', 'Board10', 'Pct10', 'Year10',
+                         'Board12', 'Pct12', 'Year12', 'Scholarship',
+                         'Status', 'SubmittedAt'])
+        for a in apps:
+            writer.writerow([a.student_id, a.name, a.dob, a.father_name, a.mother_name,
+                             a.gender, a.phone, a.email, a.city, a.state, a.stream, a.course,
+                             a.category, a.board10, a.percentage10, a.year10,
+                             a.board12, a.percentage12, a.year12, a.scholarship,
+                             a.status, a.submitted_at])
+        output = make_response(si.getvalue())
+        output.headers['Content-Disposition'] = 'attachment; filename=students.csv'
+        output.headers['Content-Type'] = 'text/csv'
+        return output
+    except Exception:
+        return jsonify({'error': 'Export failed'}), 500
+
 
 @app.route('/api/messages')
 @admin_required
 def api_messages():
-    msgs = ContactMessage.query.order_by(ContactMessage.submitted_at.desc()).all()
-    return jsonify([{
-        'id': m.id, 'name': m.name, 'email': m.email,
-        'subject': m.subject, 'message': m.message,
-        'enquiryType': m.enquiry_type,
-        'submittedAt': m.submitted_at.isoformat() if m.submitted_at else None
-    } for m in msgs])
+    try:
+        msgs = ContactMessage.query.order_by(ContactMessage.submitted_at.desc()).all()
+        return jsonify([{
+            'id':          m.id,
+            'name':        m.name,
+            'email':       m.email,
+            'subject':     m.subject,
+            'message':     m.message,
+            'enquiryType': m.enquiry_type,
+            'submittedAt': m.submitted_at.isoformat() if m.submitted_at else None,
+        } for m in msgs])
+    except Exception:
+        return jsonify({'error': 'Database error'}), 500
 
 
 # ─────────────────────────────────────────────
@@ -440,17 +414,19 @@ def api_messages():
 def not_found(e):
     return render_template('404.html'), 404
 
+
 @app.errorhandler(500)
 def server_error(e):
     return render_template('500.html'), 500
 
 
 # ─────────────────────────────────────────────
-# INIT
+# CREATE TABLES & RUN
 # ─────────────────────────────────────────────
 
 with app.app_context():
     db.create_all()
+    print("✓ Database tables created: database.db")
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
