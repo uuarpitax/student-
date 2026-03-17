@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - HPT Arts &amp; RYK Science College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:400,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .dash-header {
+            background: var(--navy);
+            color: white;
+            padding: 1rem;
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .dash-header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .dash-header .brand { display: flex; align-items: center; gap: 0.75rem; }
+        .dash-header .logo {
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .dash-header .logo svg { width: 26px; height: 26px; color: white; }
+        .dash-header .title { font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: 1.15rem; }
+        .dash-header .admin-info { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; }
+        .admin-badge {
+            background: rgba(184,134,11,0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            transition: all 200ms ease;
+        }
+        .logout-btn:hover { background: rgba(239,68,68,0.8); border-color: transparent; }
+
+        /* Stat cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+        .stat-box {
+            background: white;
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .stat-box .stat-icon {
+            width: 48px; height: 48px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .stat-icon.blue { background: #eff6ff; color: #2563eb; }
+        .stat-icon.gold { background: rgba(184,134,11,0.1); color: var(--gold); }
+        .stat-icon.green { background: #f0fdf4; color: #16a34a; }
+        .stat-icon.purple { background: #faf5ff; color: #7c3aed; }
+        .stat-box .stat-val { font-size: 1.8rem; font-weight: 700; color: var(--navy); line-height: 1; }
+        .stat-box .stat-lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .toolbar-left { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+        #searchInput { width: 260px; max-width: 100%; }
+        #filterStream, #filterStatus {
+            padding: 0.6rem 2rem 0.6rem 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            background-color: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1em;
+        }
+        .toolbar-right { display: flex; gap: 0.5rem; }
+
+        /* Table */
+        .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+        table { margin: 0; }
+        tbody tr.hidden-row { display: none; }
+
+        /* Status badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-pending { background: #fef9c3; color: #854d0e; }
+        .badge-approved { background: #dcfce7; color: #166534; }
+        .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 3rem; color: var(--border); margin-bottom: 1rem; display: block; }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .modal-header h3 { margin: 0; color: var(--navy); }
+        .modal-close {
+            background: none; border: none; font-size: 1.2rem;
+            cursor: pointer; color: var(--text-muted); padding: 0.25rem;
+        }
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .detail-item label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.2rem; }
+        .detail-item span { font-size: 0.95rem; color: var(--text); }
+        .detail-item.full { grid-column: 1 / -1; }
+        .status-select {
+            padding: 0.5rem 2rem 0.5rem 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1em;
+            background-color: white;
+        }
+
+        @media (max-width: 640px) {
+            .stats-row { grid-template-columns: 1fr 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dashboard Header -->
+    <header class="dash-header">
+        <div class="container dash-header-inner">
+            <div class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L3 7v7c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="currentColor"/></svg>
+                </div>
+                <div class="title">Admin Dashboard</div>
+            </div>
+            <div class="admin-info">
+                <span class="admin-badge"><i class="fas fa-user-shield"></i> &nbsp;Admin</span>
+                <span style="color:rgba(255,255,255,0.6);font-size:0.82rem;" id="loginTime"></span>
+                <a href="{{ url_for('index') }}" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.88rem;"><i class="fas fa-home"></i> Site</a>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-bottom:3rem;">
+        <div class="container">
+
+            <!-- Stats -->
+            <div class="stats-row" id="statsRow">
+                <div class="stat-box">
+                    <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                    <div><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">Total Applications</div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon gold"><i class="fas fa-clock"></i></div>
+                    <div><div class="stat-val" id="statPending">0</div><div class="stat-lbl">Pending</div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div><div class="stat-val" id="statApproved">0</div><div class="stat-lbl">Approved</div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon purple"><i class="fas fa-book"></i></div>
+                    <div><div class="stat-val" id="statArts">0</div><div class="stat-lbl">Arts Stream</div></div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <input type="text" id="searchInput" placeholder="Search by name, ID, course...">
+                    <select id="filterStream">
+                        <option value="">All Streams</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Science">Science</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button>
+                    <button class="btn danger" onclick="clearAll()"><i class="fas fa-trash"></i> Clear All</button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-wrap">
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Stream</th>
+                            <th>Course</th>
+                            <th>Category</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <i class="fas fa-inbox"></i>
+                    <p style="font-size:1.1rem;font-weight:600;color:var(--navy);">No applications found</p>
+                    <p>Student applications will appear here once submitted.</p>
+                    <a href="{{ url_for('admission') }}" class="btn" style="margin-top:1rem;">Go to Admission Form</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Student Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-graduate" style="color:var(--gold);margin-right:0.5rem;"></i> Student Details</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modalContent"></div>
+            <div style="margin-top:1.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button class="btn danger small" onclick="deleteFromModal()"><i class="fas fa-trash"></i> Delete</button>
+                <button class="btn outline small" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allStudents = [];
+        let currentStudentDbId = null;
+
+        // ── Fetch stats from Flask API ──
+        function loadStats() {
+            fetch("{{ url_for('api_stats') }}")
+                .then(r => r.json())
+                .then(d => {
+                    document.getElementById('statTotal').textContent   = d.total;
+                    document.getElementById('statPending').textContent = d.pending;
+                    document.getElementById('statApproved').textContent= d.approved;
+                    document.getElementById('statArts').textContent    = d.arts;
+                });
+        }
+
+        // ── Fetch all students from Flask API ──
+        function loadStudents() {
+            fetch("{{ url_for('api_students') }}")
+                .then(r => r.json())
+                .then(data => {
+                    allStudents = data;
+                    filterAndRender();
+                    loadStats();
+                });
+        }
+
+        function getBadge(status) {
+            const map = { Pending: 'badge-pending', Approved: 'badge-approved', Rejected: 'badge-rejected' };
+            return `<span class="badge ${map[status] || 'badge-pending'}">${status || 'Pending'}</span>`;
+        }
+
+        function renderTable(students) {
+            const tbody = document.getElementById('tableBody');
+            const empty = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+            if (students.length === 0) {
+                empty.style.display = 'block';
+                document.querySelector('.table-wrap table').style.display = 'none';
+                return;
+            }
+            empty.style.display = 'none';
+            document.querySelector('.table-wrap table').style.display = 'table';
+            students.forEach(s => {
+                const date = s.submittedAt ? new Date(s.submittedAt).toLocaleDateString('en-IN') : '—';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><code style="font-size:0.8rem;color:var(--navy);">${s.studentId || '—'}</code></td>
+                    <td><strong>${s.name || '—'}</strong></td>
+                    <td>${s.stream || '—'}</td>
+                    <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${s.course || ''}">${s.course || '—'}</td>
+                    <td>${s.category || '—'}</td>
+                    <td>${s.phone || s.email || '—'}</td>
+                    <td>${getBadge(s.status)}</td>
+                    <td style="white-space:nowrap;font-size:0.85rem;">${date}</td>
+                    <td>
+                        <button class="btn small" onclick='viewStudent(${s.id})'><i class="fas fa-eye"></i></button>
+                        <button class="btn danger small" onclick='deleteStudent(${s.id})'><i class="fas fa-trash"></i></button>
+                    </td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterAndRender() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const stream = document.getElementById('filterStream').value;
+            const status = document.getElementById('filterStatus').value;
+            const filtered = allStudents.filter(s => {
+                const matchSearch = !search ||
+                    (s.name || '').toLowerCase().includes(search) ||
+                    (s.studentId || '').toLowerCase().includes(search) ||
+                    (s.course || '').toLowerCase().includes(search);
+                const matchStream = !stream || s.stream === stream;
+                const matchStatus = !status || s.status === status;
+                return matchSearch && matchStream && matchStatus;
+            });
+            renderTable(filtered);
+        }
+
+        function viewStudent(dbId) {
+            const s = allStudents.find(x => x.id === dbId);
+            if (!s) return;
+            currentStudentDbId = dbId;
+            const date = s.submittedAt ? new Date(s.submittedAt).toLocaleString('en-IN') : '—';
+            document.getElementById('modalContent').innerHTML = `
+                <div class="detail-grid">
+                    <div class="detail-item"><label>Student ID</label><span><code>${s.studentId}</code></span></div>
+                    <div class="detail-item"><label>Status</label><span>
+                        <select class="status-select" onchange="updateStatus(${s.id}, this.value)">
+                            <option ${s.status==='Pending'?'selected':''}>Pending</option>
+                            <option ${s.status==='Approved'?'selected':''}>Approved</option>
+                            <option ${s.status==='Rejected'?'selected':''}>Rejected</option>
+                        </select>
+                    </span></div>
+                    <div class="detail-item"><label>Full Name</label><span>${s.name || '—'}</span></div>
+                    <div class="detail-item"><label>Date of Birth</label><span>${s.dob || '—'}</span></div>
+                    <div class="detail-item"><label>Father's Name</label><span>${s.fatherName || '—'}</span></div>
+                    <div class="detail-item"><label>Mother's Name</label><span>${s.motherName || '—'}</span></div>
+                    <div class="detail-item"><label>Email</label><span>${s.email || '—'}</span></div>
+                    <div class="detail-item"><label>Mobile</label><span>${s.phone || '—'}</span></div>
+                    <div class="detail-item"><label>Stream</label><span>${s.stream || '—'}</span></div>
+                    <div class="detail-item"><label>Category</label><span>${s.category || '—'}</span></div>
+                    <div class="detail-item full"><label>Course</label><span>${s.course || '—'}</span></div>
+                    <div class="detail-item"><label>10th Board</label><span>${s.board10 || '—'}</span></div>
+                    <div class="detail-item"><label>10th %</label><span>${s.percentage10 || '—'}</span></div>
+                    <div class="detail-item"><label>12th Board</label><span>${s.board12 || '—'}</span></div>
+                    <div class="detail-item"><label>12th %</label><span>${s.percentage12 || '—'}</span></div>
+                    <div class="detail-item"><label>State</label><span>${s.state || '—'}</span></div>
+                    <div class="detail-item"><label>City</label><span>${s.city || '—'}</span></div>
+                    <div class="detail-item full"><label>Submitted At</label><span>${date}</span></div>
+                </div>`;
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function updateStatus(dbId, newStatus) {
+            fetch(`/api/students/${dbId}/status`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({status: newStatus})
+            }).then(r => r.json()).then(() => loadStudents());
+        }
+
+        function deleteStudent(dbId) {
+            if (!confirm('Delete this application? This cannot be undone.')) return;
+            fetch(`/api/students/${dbId}`, {method: 'DELETE'})
+                .then(() => { loadStudents(); closeModal(); });
+        }
+
+        function deleteFromModal() {
+            if (currentStudentDbId) deleteStudent(currentStudentDbId);
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+            currentStudentDbId = null;
+        }
+
+        function clearAll() {
+            if (!confirm('Delete ALL applications? This cannot be undone.')) return;
+            const dels = allStudents.map(s =>
+                fetch(`/api/students/${s.id}`, {method: 'DELETE'})
+            );
+            Promise.all(dels).then(() => loadStudents());
+        }
+
+        function exportCSV() {
+            window.location.href = "{{ url_for('api_export_csv') }}";
+        }
+
+        function logout() {
+            window.location.href = "{{ url_for('admin_logout') }}";
+        }
+
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        document.getElementById('searchInput').addEventListener('input', filterAndRender);
+        document.getElementById('filterStream').addEventListener('change', filterAndRender);
+        document.getElementById('filterStatus').addEventListener('change', filterAndRender);
+
+        // Initial load
+        loadStudents();
+    </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our departments and academic programs.">
+    <title>Departments - HPT Arts &amp; RYK Science College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:400,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L3 7v7c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="currentColor"/></svg>
+                </div>
+                <div class="title">HPT Arts &amp; RYK Science College</div>
+            </div>
+            <nav>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('admissions') }}">Admissions</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('departments') }}">Departments</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="page-intro">
+                <h1>Academic Departments</h1>
+                <p>Explore our Arts and Science departments offering comprehensive programs</p>
+            </section>
+
+            <!-- ── Arts Department ── -->
+            <div class="section">
+                <h2>Arts Department</h2>
+                <p style="color:var(--text-muted);margin-bottom:2rem;max-width:780px;">
+                    The Arts Department offers a wide range of humanities, languages, and social science courses. All courses lead to a 3-year Bachelor of Arts (B.A.) degree.
+                </p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem;margin:0;">
+
+                    <!-- Economics -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Economics</h3>
+                        <p>Understand markets, economic policies, and development. A strong foundation for banking, finance, and management careers.</p>
+                        <ul>
+                            <li>Micro &amp; Macro Economics</li>
+                            <li>Indian Economic Development</li>
+                            <li>Statistics for Economics</li>
+                            <li>Banking &amp; Financial Systems</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Economics &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- English -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>English</h3>
+                        <p>Master the English language through literary analysis, creative writing, and linguistics. Ideal for teaching, journalism, and media.</p>
+                        <ul>
+                            <li>British &amp; American Literature</li>
+                            <li>Indian Writing in English</li>
+                            <li>Linguistics &amp; Phonetics</li>
+                            <li>Creative &amp; Academic Writing</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. English &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Geography -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-globe-asia"></i></div>
+                        <h3>Geography</h3>
+                        <p>Study physical and human geography, mapping, and environmental systems. Useful for urban planning, GIS, and environmental sectors.</p>
+                        <ul>
+                            <li>Physical &amp; Human Geography</li>
+                            <li>Cartography &amp; GIS</li>
+                            <li>Environmental Geography</li>
+                            <li>Regional Planning &amp; Development</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Geography &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Hindi -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-language"></i></div>
+                        <h3>Hindi</h3>
+                        <p>Study Hindi language, literature, and culture. Excellent for government jobs, teaching, translation, and literary pursuits across India.</p>
+                        <ul>
+                            <li>Classical &amp; Modern Hindi Literature</li>
+                            <li>Hindi Grammar &amp; Linguistics</li>
+                            <li>Prose, Poetry &amp; Drama</li>
+                            <li>Translation &amp; Composition</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Hindi &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- History -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-landmark"></i></div>
+                        <h3>History</h3>
+                        <p>Explore ancient, medieval, and modern history of India and the world. Ideal for civil services, archaeology, and academia.</p>
+                        <ul>
+                            <li>Indian History (Ancient to Modern)</li>
+                            <li>World History &amp; Civilisations</li>
+                            <li>Karnataka History &amp; Culture</li>
+                            <li>Historical Research Methods</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. History &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Marathi -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
+                        <h3>Marathi</h3>
+                        <p>Delve into Marathi language, literature, and heritage. Opens careers in teaching, journalism, publishing, and cultural administration.</p>
+                        <ul>
+                            <li>Ancient &amp; Modern Marathi Literature</li>
+                            <li>Marathi Grammar &amp; Phonetics</li>
+                            <li>Saints' Literature &amp; Folk Traditions</li>
+                            <li>Journalism &amp; Creative Writing</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Marathi &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Psychology -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Psychology</h3>
+                        <p>Examine human behaviour, cognition, and mental health. Gateway to counselling, clinical practice, research, and education fields.</p>
+                        <ul>
+                            <li>General &amp; Experimental Psychology</li>
+                            <li>Developmental &amp; Social Psychology</li>
+                            <li>Abnormal Psychology</li>
+                            <li>Counselling &amp; Mental Health</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Psychology &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Political Science -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                        <h3>Political Science</h3>
+                        <p>Study governance, politics, international relations, and public policy. Opens doors to civil services, diplomacy, and law.</p>
+                        <ul>
+                            <li>Indian Constitution &amp; Politics</li>
+                            <li>Comparative Government</li>
+                            <li>International Relations</li>
+                            <li>Public Administration</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Political Science &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Sanskrit -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-scroll"></i></div>
+                        <h3>Sanskrit</h3>
+                        <p>Study the classical language of India — its grammar, literature, and philosophy. Valuable for Vedic studies, research, and competitive examinations.</p>
+                        <ul>
+                            <li>Sanskrit Grammar (Vyakarana)</li>
+                            <li>Vedic &amp; Classical Literature</li>
+                            <li>Upanishads &amp; Philosophy</li>
+                            <li>Translation &amp; Interpretation</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Sanskrit &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Journalism and Mass Communication -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+                        <h3>Journalism &amp; Mass Communication</h3>
+                        <p>Learn reporting, broadcasting, digital media, and public relations. Ideal for careers in news media, advertising, PR, and content creation.</p>
+                        <ul>
+                            <li>Print &amp; Broadcast Journalism</li>
+                            <li>Digital Media &amp; Social Media</li>
+                            <li>Public Relations &amp; Advertising</li>
+                            <li>Media Law &amp; Ethics</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.A. Journalism &amp; Mass Comm. &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ── Science Department ── -->
+            <div class="section">
+                <h2>Science Department</h2>
+                <p style="color:var(--text-muted);margin-bottom:2rem;max-width:780px;">
+                    The Science Department provides rigorous training in pure and applied sciences. All courses lead to a 3-year Bachelor of Science (B.Sc.) degree.
+                </p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem;margin:0;">
+
+                    <!-- Biotechnology -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-microscope"></i></div>
+                        <h3>Biotechnology</h3>
+                        <p>Apply biological principles to develop technologies in medicine, agriculture, and industry. A cutting-edge field with growing career opportunities.</p>
+                        <ul>
+                            <li>Genetic Engineering</li>
+                            <li>Bioinformatics</li>
+                            <li>Fermentation &amp; Bioprocessing</li>
+                            <li>Medical Biotechnology</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Biotechnology &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Botany -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                        <h3>Botany</h3>
+                        <p>Study the science of plants — their structure, growth, reproduction, and ecology. Leads to careers in agriculture, pharma, forestry, and research.</p>
+                        <ul>
+                            <li>Plant Morphology &amp; Anatomy</li>
+                            <li>Plant Physiology &amp; Biochemistry</li>
+                            <li>Ecology &amp; Plant Diversity</li>
+                            <li>Economic Botany &amp; Ethnobotany</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Botany &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Chemistry -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-flask"></i></div>
+                        <h3>Chemistry</h3>
+                        <p>Explore the composition and transformation of matter through organic, inorganic, and physical chemistry. Leads to careers in pharma, research, and industry.</p>
+                        <ul>
+                            <li>Organic &amp; Inorganic Chemistry</li>
+                            <li>Physical &amp; Analytical Chemistry</li>
+                            <li>Industrial Chemistry</li>
+                            <li>Lab Techniques &amp; Experiments</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Chemistry &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Computer Science -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3>Computer Science</h3>
+                        <p>Gain in-depth knowledge of programming, algorithms, databases, and software development. High demand in the IT industry and software companies.</p>
+                        <ul>
+                            <li>Programming in C, C++ &amp; Java</li>
+                            <li>Data Structures &amp; Algorithms</li>
+                            <li>Database Management Systems</li>
+                            <li>Web Development &amp; Networking</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Computer Science &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Electronics -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>Electronics</h3>
+                        <p>Learn the principles of electronic circuits, communication systems, and embedded technology. Excellent for careers in hardware, telecom, and IoT.</p>
+                        <ul>
+                            <li>Analog &amp; Digital Electronics</li>
+                            <li>Microprocessors &amp; Microcontrollers</li>
+                            <li>Communication Systems</li>
+                            <li>Embedded Systems &amp; IoT</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Electronics &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Mathematics -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-square-root-alt"></i></div>
+                        <h3>Mathematics</h3>
+                        <p>Build strong analytical and problem-solving skills through pure and applied mathematics. Opens pathways in finance, data science, and academia.</p>
+                        <ul>
+                            <li>Calculus &amp; Real Analysis</li>
+                            <li>Algebra &amp; Number Theory</li>
+                            <li>Differential Equations</li>
+                            <li>Statistics &amp; Probability</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Mathematics &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Microbiology -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-viruses"></i></div>
+                        <h3>Microbiology</h3>
+                        <p>Study microorganisms — bacteria, viruses, fungi, and their roles in health, disease, and the environment. High relevance in pharma and healthcare.</p>
+                        <ul>
+                            <li>Bacteriology &amp; Virology</li>
+                            <li>Mycology &amp; Parasitology</li>
+                            <li>Immunology &amp; Clinical Microbiology</li>
+                            <li>Food &amp; Industrial Microbiology</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Microbiology &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Physics -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-atom"></i></div>
+                        <h3>Physics</h3>
+                        <p>Study the fundamental laws governing the universe, from classical mechanics to quantum theory. Essential for engineering and research careers.</p>
+                        <ul>
+                            <li>Classical &amp; Modern Physics</li>
+                            <li>Quantum Mechanics</li>
+                            <li>Optics &amp; Spectroscopy</li>
+                            <li>Electronics &amp; Instrumentation</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Physics &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-chart-bar"></i></div>
+                        <h3>Statistics</h3>
+                        <p>Learn the science of data collection, analysis, and interpretation. High demand in data science, actuarial science, economics, and research.</p>
+                        <ul>
+                            <li>Probability Theory</li>
+                            <li>Statistical Inference</li>
+                            <li>Regression &amp; Time Series Analysis</li>
+                            <li>Design of Experiments</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Statistics &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                    <!-- Zoology -->
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-paw"></i></div>
+                        <h3>Zoology</h3>
+                        <p>Explore the animal kingdom — from cellular biology to wildlife ecology. Leads to careers in wildlife conservation, veterinary sciences, and research.</p>
+                        <ul>
+                            <li>Animal Diversity &amp; Classification</li>
+                            <li>Cell Biology &amp; Genetics</li>
+                            <li>Animal Physiology &amp; Behaviour</li>
+                            <li>Wildlife Biology &amp; Conservation</li>
+                        </ul>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.75rem 0 1.25rem;"><strong>Degree:</strong> B.Sc. Zoology &nbsp;|&nbsp; <strong>Duration:</strong> 3 Years</p>
+                        <a href="{{ url_for('admissions') }}" class="btn">Apply Now</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section" style="margin-top:2rem;text-align:center;">
+                <h2>Ready to Join Us?</h2>
+                <p>Choose your department and start your academic journey with us.</p>
+                <a href="{{ url_for('admissions') }}" class="btn">Start Your Application</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HPT Arts &amp; RYK Science College. All rights reserved. | <a href="{{ url_for('contact') }}">Contact</a></p>
+    </footer>
+</body>
+</html>

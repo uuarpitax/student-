@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - HPT Arts &amp; RYK Science College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:400,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #1a2849 0%, #2d3e5f 100%);
+        }
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .login-box {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .login-logo .icon-circle {
+            width: 72px;
+            height: 72px;
+            background: var(--navy);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border: 4px solid var(--gold);
+        }
+        .login-logo .icon-circle i {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        .login-logo h2 {
+            margin: 0 0 0.25rem;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+        .login-logo p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin: 0;
+        }
+        .login-box .form-group {
+            display: block;
+            margin-bottom: 1.25rem;
+        }
+        .login-box label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+        .input-icon {
+            position: relative;
+        }
+        .input-icon i {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .input-icon input {
+            padding-left: 2.5rem;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 0.85rem;
+            font-size: 1rem;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 200ms ease;
+            margin-top: 0.5rem;
+        }
+        .login-btn:hover {
+            background: #2d3e5f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .hint-box {
+            background: rgba(184,134,11,0.08);
+            border: 1px solid rgba(184,134,11,0.25);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 1.25rem;
+            text-align: center;
+        }
+        .hint-box strong { color: var(--navy); }
+        .back-link {
+            text-align: center;
+            margin-top: 1.25rem;
+            font-size: 0.88rem;
+        }
+        .back-link a { color: var(--gold); text-decoration: none; font-weight: 600; }
+        .back-link a:hover { text-decoration: underline; }
+        .toggle-pass {
+            position: absolute;
+            right: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L3 7v7c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="currentColor"/></svg>
+                </div>
+                <div class="title">HPT Arts &amp; RYK Science College</div>
+            </div>
+            <nav>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('admissions') }}">Admissions</a>
+                <a href="{{ url_for('departments') }}">Departments</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login-wrapper">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="icon-circle"><i class="fas fa-user-shield"></i></div>
+                <h2>Admin Login</h2>
+                <p>Sign in to access the admin dashboard</p>
+            </div>
+
+            <div class="error-msg" id="errorMsg">
+                <i class="fas fa-exclamation-circle"></i> Invalid username or password. Please try again.
+            </div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter admin username" autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-icon" style="position:relative;">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-pass" id="togglePass"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> &nbsp;Sign In</button>
+            </form>
+
+            <div class="hint-box">
+                Default credentials &nbsp;|&nbsp; Username: <strong>admin</strong> &nbsp;/&nbsp; Password: <strong>admin123</strong>
+            </div>
+
+            <div class="back-link">
+                <a href="{{ url_for('student_login') }}"><i class="fas fa-user-graduate"></i> Student Login</a>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('togglePass').addEventListener('click', function () {
+            const pwd = document.getElementById('password');
+            const icon = this.querySelector('i');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                pwd.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        });
+
+        document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const fd = new FormData();
+            fd.append('username', document.getElementById('username').value.trim());
+            fd.append('password', document.getElementById('password').value.trim());
+
+            fetch("{{ url_for('admin_login') }}", { method: 'POST', body: fd })
+                .then(r => {
+                    if (r.redirected) { window.location.href = r.url; }
+                    else if (r.ok) { window.location.href = "{{ url_for('admin_dashboard') }}"; }
+                    else {
+                        document.getElementById('errorMsg').style.display = 'block';
+                        document.getElementById('password').value = '';
+                    }
+                });
+        });
+    </script>
+</body>
+</html>

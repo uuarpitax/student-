@@ -1,0 +1,20 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield outline -->
+  <path d="M50 10 L85 25 L85 55 C85 75 50 90 50 90 C50 90 15 75 15 55 L15 25 Z" 
+        fill="#b8860b" stroke="white" stroke-width="2"/>
+  
+  <!-- Inner shield -->
+  <path d="M50 18 L78 30 L78 55 C78 70 50 82 50 82 C50 82 22 70 22 55 L22 30 Z" 
+        fill="#1a2849" stroke="#b8860b" stroke-width="1.5"/>
+  
+  <!-- Decorative elements (book/graduation cap inspired) -->
+  <g fill="white" opacity="0.9">
+    <!-- Book pages -->
+    <rect x="40" y="40" width="20" height="24" fill="#b8860b" opacity="0.8"/>
+    <line x1="43" y1="42" x2="57" y2="42" stroke="white" stroke-width="1" opacity="0.7"/>
+    <line x1="43" y1="46" x2="57" y2="46" stroke="white" stroke-width="1" opacity="0.7"/>
+    <line x1="43" y1="50" x2="57" y2="50" stroke="white" stroke-width="1" opacity="0.7"/>
+    <line x1="43" y1="54" x2="57" y2="54" stroke="white" stroke-width="1" opacity="0.7"/>
+    <line x1="43" y1="58" x2="57" y2="58" stroke="white" stroke-width="1" opacity="0.7"/>
+  </g>
+</svg>

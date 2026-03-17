@@ -1,0 +1,102 @@
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sky gradient background -->
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="buildingGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B7355;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky -->
+  <rect width="1200" height="600" fill="url(#skyGradient)"/>
+  
+  <!-- Clouds -->
+  <ellipse cx="150" cy="80" rx="80" ry="40" fill="white" opacity="0.8"/>
+  <ellipse cx="200" cy="90" rx="100" ry="45" fill="white" opacity="0.7"/>
+  <ellipse cx="950" cy="120" rx="90" ry="40" fill="white" opacity="0.75"/>
+  <ellipse cx="1050" cy="100" rx="110" ry="50" fill="white" opacity="0.7"/>
+  
+  <!-- Ground -->
+  <rect y="450" width="1200" height="150" fill="#2d5016"/>
+  
+  <!-- Central Building -->
+  <rect x="350" y="250" width="500" height="200" fill="url(#buildingGradient)"/>
+  
+  <!-- Roof/Tower -->
+  <polygon points="600,250 450,150 750,150" fill="#4a3728"/>
+  <rect x="575" y="130" width="50" height="120" fill="#8B7355"/>
+  
+  <!-- Windows - Main Building -->
+  <g fill="#FFD700" opacity="0.9">
+    <!-- Row 1 -->
+    <rect x="380" y="280" width="30" height="30"/>
+    <rect x="430" y="280" width="30" height="30"/>
+    <rect x="480" y="280" width="30" height="30"/>
+    <rect x="530" y="280" width="30" height="30"/>
+    <rect x="580" y="280" width="30" height="30"/>
+    <rect x="630" y="280" width="30" height="30"/>
+    <rect x="680" y="280" width="30" height="30"/>
+    <rect x="730" y="280" width="30" height="30"/>
+    
+    <!-- Row 2 -->
+    <rect x="380" y="330" width="30" height="30"/>
+    <rect x="430" y="330" width="30" height="30"/>
+    <rect x="480" y="330" width="30" height="30"/>
+    <rect x="530" y="330" width="30" height="30"/>
+    <rect x="580" y="330" width="30" height="30"/>
+    <rect x="630" y="330" width="30" height="30"/>
+    <rect x="680" y="330" width="30" height="30"/>
+    <rect x="730" y="330" width="30" height="30"/>
+    
+    <!-- Row 3 -->
+    <rect x="380" y="380" width="30" height="30"/>
+    <rect x="430" y="380" width="30" height="30"/>
+    <rect x="480" y="380" width="30" height="30"/>
+    <rect x="530" y="380" width="30" height="30"/>
+    <rect x="580" y="380" width="30" height="30"/>
+    <rect x="630" y="380" width="30" height="30"/>
+    <rect x="680" y="380" width="30" height="30"/>
+    <rect x="730" y="380" width="30" height="30"/>
+  </g>
+  
+  <!-- Door -->
+  <rect x="575" y="390" width="50" height="60" fill="#3d2817"/>
+  <circle cx="620" cy="420" r="5" fill="#FFD700"/>
+  
+  <!-- Left Wing Building -->
+  <rect x="120" y="320" width="200" height="130" fill="#7A6655"/>
+  <g fill="#FFD700" opacity="0.85">
+    <rect x="150" y="350" width="25" height="25"/>
+    <rect x="195" y="350" width="25" height="25"/>
+    <rect x="240" y="350" width="25" height="25"/>
+    <rect x="150" y="395" width="25" height="25"/>
+    <rect x="195" y="395" width="25" height="25"/>
+    <rect x="240" y="395" width="25" height="25"/>
+  </g>
+  
+  <!-- Right Wing Building -->
+  <rect x="880" y="320" width="200" height="130" fill="#7A6655"/>
+  <g fill="#FFD700" opacity="0.85">
+    <rect x="910" y="350" width="25" height="25"/>
+    <rect x="955" y="350" width="25" height="25"/>
+    <rect x="1000" y="350" width="25" height="25"/>
+    <rect x="910" y="395" width="25" height="25"/>
+    <rect x="955" y="395" width="25" height="25"/>
+    <rect x="1000" y="395" width="25" height="25"/>
+  </g>
+  
+  <!-- Pathways -->
+  <rect x="0" y="455" width="1200" height="8" fill="#9d8b7e" opacity="0.6"/>
+  <rect x="580" y="450" width="40" height="100" fill="#9d8b7e" opacity="0.5"/>
+  
+  <!-- Shadows on ground for depth -->
+  <ellipse cx="600" cy="480" rx="250" ry="30" fill="#000000" opacity="0.1"/>
+  
+  <!-- Flag pole on tower -->
+  <rect x="598" y="100" width="4" height="30" fill="#333"/>
+  <polygon points="602,105 602,115 620,110" fill="#b8860b"/>
+</svg>

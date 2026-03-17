@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HPT Arts &amp; RYK Science College, Nashik - Admissions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:400,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L3 7v7c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="currentColor"/></svg>
+                </div>
+                <div class="title">HPT Arts &amp; RYK Science College</div>
+            </div>
+            <nav>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('admissions') }}">Admissions</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('departments') }}">Departments</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <span style="color:rgba(255,255,255,0.3);">|</span>
+                <a href="{{ url_for('student_login') }}" style="color:#daa520;"><i class="fas fa-user-graduate"></i> Student</a>
+                <a href="{{ url_for('admin_login') }}" style="color:#daa520;"><i class="fas fa-user-shield"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <h2>Welcome to HPT Arts &amp; RYK Science College, Nashik</h2>
+                    <p>A premier institution of Nashik, Maharashtra — affiliated to Savitribai Phule Pune University (SPPU). Shaping the future of students through quality education in Arts and Science.</p>
+                    <p class="cta">
+                        <a class="btn" href="{{ url_for('admission') }}">Apply Now</a>
+                        <a class="btn outline" href="{{ url_for('about') }}">Learn More</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="grid-3">
+                    <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Courses Offered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Scholarship Schemes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">SPPU</div>
+                        <div class="stat-label">Affiliated University</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="section">
+            <div class="container">
+                <h3>Why Choose HPT Arts &amp; RYK Science College?</h3>
+                <div class="grid-2">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4>SPPU Affiliated</h4>
+                        <p>Fully affiliated to Savitribai Phule Pune University, Pune — ensuring your degree is recognised across Maharashtra and India.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h4>Heart of Nashik</h4>
+                        <p>Located on Gangapur Road, Nashik — accessible from all parts of the city with a vibrant campus community.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <h4>Scholarships Available</h4>
+                        <p>Merit, Need-Based, SC/ST/OBC, Girl Child, Sports, and Principal's Award scholarships open to eligible students every year.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                        <h4>Arts &amp; Science Streams</h4>
+                        <p>10 specialised B.A. courses and 10 B.Sc. courses covering humanities, social sciences, languages, and all major science disciplines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application CTA Section -->
+        <section class="section cta-section">
+            <div class="container">
+                <h3>Ready to Apply for Admission?</h3>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; color: var(--text-muted);">Nashik's own — join the HPT Arts &amp; RYK Science College family today</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="{{ url_for('admissions') }}" class="btn" style="margin: 0;">Admission Info</a>
+                    <a href="{{ url_for('admission') }}" class="btn" style="margin: 0;">Fill Application</a>
+                    <a href="{{ url_for('contact') }}" class="btn outline" style="margin: 0;">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 HPT Arts &amp; RYK Science College, Nashik, Maharashtra. All rights reserved. | <a href="{{ url_for('contact') }}">Contact</a>
+                <span style="color:rgba(255,255,255,0.3);">|</span>
+                <a href="{{ url_for('student_login') }}" style="color:#daa520;"><i class="fas fa-user-graduate"></i> Student</a>
+                <a href="{{ url_for('admin_login') }}" style="color:#daa520;"><i class="fas fa-user-shield"></i> Admin</a></p>
+    </footer>
+</body>
+</html>
